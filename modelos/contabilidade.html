@@ -93,6 +93,7 @@ footer{font-size:14px;color:var(--soft);padding:22px max(5vw,16px)}
 <script>
 {
   const HH = window.HH;
+  if (location.hash === '#p') document.querySelector('.demo')?.remove();
   document.querySelectorAll('.js-marca').forEach(e=>e.textContent=HH.marca);
   const q = document.getElementById('quero');
   q.href = HH.link('Olá! Vi o modelo Contabilidade no portfólio da ' + HH.marca + ' e quero um site assim para o meu negócio.');

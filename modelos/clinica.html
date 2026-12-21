@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo Clínica</title>
+<meta name="claude:search" content="Modelo de demonstração de site para clínica, com empresa fictícia. Mostra serviços, diferenciais, perguntas frequentes e contato por WhatsApp, com uma faixa no topo para voltar à vitrine ou pedir este modelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffafa,#150d10);--ink:light-dark(#1d1416,#f7ecef);--soft:light-dark(#5b4b4f,#c9b3b9);--panel:light-dark(#fdeef2,#24161b);--main:#b4455e;--acc:#ffd6e0;--accink:#1d1416}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Manrope",Georgia,system-ui,serif;font-weight:800;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.demo{position:sticky;top:0;z-index:9;background:#141414;color:#efece7;font:500 14px/1.3 system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px max(5vw,16px)}
+.demo span{margin-right:auto}
+.demo a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #efece7;text-decoration:none;font-weight:700}
+.demo a.q{background:#1f9d55;border-color:#1f9d55;color:#fff}
+header.nav{display:flex;align-items:center;gap:16px;padding:16px max(5vw,16px);border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.brand{font-family:"Manrope",Georgia,serif;font-weight:800;font-size:21px;margin-right:auto;text-decoration:none}
+.nav nav{display:flex;gap:20px}.nav nav a{text-decoration:none}
+@media(max-width:760px){.nav nav{display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--acc);color:var(--accink);border:2px solid var(--acc)}
+.btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hero{background:var(--main);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:color-mix(in srgb,#fff 82%,var(--main));font-size:clamp(17px,1.5vw,19px)}
+.hero ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.hero li{border:1.5px solid color-mix(in srgb,#fff 40%,transparent);border-radius:999px;padding:4px 12px;font-size:14px}
+.hero svg{width:100%;height:auto;display:block}
+.btn svg{width:20px!important;height:20px;flex:none}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:24px}
+.s{background:var(--panel);border-radius:14px;padding:22px}
+.s h3::before{content:"";display:block;width:28px;height:28px;border-radius:8px;background:var(--main);margin-bottom:14px}
+.s p,.x p{margin:0;color:var(--soft);font-size:16px}
+.x{border-top:3px solid var(--main);padding-top:16px}
+details{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
+details p{margin:8px 0 0;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:10px}}
+.contact{background:var(--main);color:#fff}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.contact p{margin:0;color:color-mix(in srgb,#fff 82%,var(--main))}
+footer{font-size:14px;color:var(--soft);padding:22px max(5vw,16px)}
+.sample{font-size:14px;color:var(--soft);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="demo"><span>Modelo de demonstração da <b class="js-marca">H&amp;H Services</b>. Empresa e dados fictícios.</span><a href="../index.html#vitrine">Voltar à vitrine</a><a class="q" id="quero" href="../index.html#encomendar">Quero este modelo</a></div>
+<header class="nav"><a class="brand" href="#">Clínica Viva Bem</a><nav><a href="#servicos">Tratamentos</a><a href="#mais">Na primeira visita</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav></header>
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Cuidado com você, perto de casa</h1>
+      <p>Fisioterapia, estética e nutrição com profissionais habilitados e horários que cabem na sua rotina. Agende pelo WhatsApp.</p>
+      <div class="ctas"><a class="btn" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-3.5-.9-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.3 1.6Z"/></svg>Agendar avaliação</a><a class="btn alt" href="#servicos">Ver tratamentos</a></div>
+      <ul><li>Profissionais habilitados</li><li>Horários à noite e aos sábados</li><li>Agendamento pelo WhatsApp</li></ul>
+    </div>
+    <svg viewBox="0 0 480 380" role="img" aria-label="Ilustração de uma maca com toalha, uma planta e um vaso">
+<rect width="480" height="380" rx="20" fill="#b4455e"/>
+<circle cx="240" cy="150" r="130" fill="#ffd6e0" opacity=".18"/>
+<rect x="70" y="200" width="280" height="40" rx="14" fill="#fdeef2"/><rect x="70" y="232" width="280" height="12" fill="#e7b6c3"/>
+<rect x="90" y="244" width="14" height="90" fill="#fdeef2"/><rect x="316" y="244" width="14" height="90" fill="#fdeef2"/>
+<path d="M180 200c10-24 60-24 70 0Z" fill="#ffffff"/><rect x="250" y="186" width="70" height="20" rx="10" fill="#ffd6e0"/>
+<rect x="370" y="250" width="56" height="84" rx="8" fill="#fdeef2"/>
+<path d="M398 250c-30-40-20-90 0-110 20 20 30 70 0 110Z" fill="#7a2a3d"/><path d="M398 250c-50-20-60-60-50-80 20 0 50 30 50 80Z" fill="#8f3449"/><path d="M398 250c50-20 60-60 50-80-20 0-50 30-50 80Z" fill="#8f3449"/>
+<rect x="40" y="334" width="400" height="8" rx="4" fill="#7a2a3d"/>
+</svg>
+  </div>
+</section>
+<section class="band" id="servicos"><div class="wrap"><h2>Tratamentos</h2><div class="grid"><div class="s"><h3>Fisioterapia</h3><p>Coluna, joelho, ombro e recuperação depois de cirurgias.</p></div><div class="s"><h3>Pilates</h3><p>Aulas em grupos pequenos com acompanhamento do fisioterapeuta.</p></div><div class="s"><h3>Estética facial</h3><p>Limpeza de pele, peeling e cuidados para cada tipo de pele.</p></div><div class="s"><h3>Estética corporal</h3><p>Drenagem linfática, massagem modeladora e pós-operatório.</p></div><div class="s"><h3>Nutrição</h3><p>Plano alimentar com acompanhamento e retornos.</p></div><div class="s"><h3>Avaliação</h3><p>Primeira consulta para entender o que você precisa.</p></div></div></div></section>
+<section class="band" id="mais" style="background:var(--panel)"><div class="wrap"><h2>Na primeira visita</h2><div class="grid"><div class="x"><h3>Conversa</h3><p>Você conta o que sente e o que espera do tratamento.</p></div><div class="x"><h3>Avaliação</h3><p>O profissional examina e explica o que encontrou.</p></div><div class="x"><h3>Plano</h3><p>Você sai com o número de sessões e o valor definidos.</p></div></div></div></section>
+<section class="band" id="duvidas"><div class="wrap two"><div><h2>Dúvidas frequentes</h2></div><div><details><summary>Aceitam convênio?</summary><p>Informe seu plano pelo WhatsApp e confirmamos o atendimento.</p></details><details><summary>Preciso de pedido médico?</summary><p>Para fisioterapia pelo convênio, sim. Para os demais tratamentos, não.</p></details><details><summary>Posso remarcar?</summary><p>Sim, com até 24 horas de antecedência.</p></details></div></div></section>
+<section class="band contact" id="contato"><div class="wrap">
+  <div><h2>Fale com a gente</h2><p>WhatsApp (11) 95555-0000 · Rua Exemplo, 100, Vila Santa Catarina, São Paulo</p></div>
+  <a class="btn" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-3.5-.9-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.3 1.6Z"/></svg>Agendar avaliação</a>
+</div></section>
+<footer>© 2026 Clínica Viva Bem · Site de exemplo, telefone e endereço fictícios.</footer>
+<script src="../config.js"></script>
+<script>
+{
+  const HH = window.HH;
+  if (location.hash === '#p') document.querySelector('.demo')?.remove();
+  document.querySelectorAll('.js-marca').forEach(e=>e.textContent=HH.marca);
+  const q = document.getElementById('quero');
+  q.href = HH.link('Olá! Vi o modelo Clínica no portfólio da ' + HH.marca + ' e quero um site assim para o meu negócio.');
+  q.target = '_blank'; q.rel = 'noopener';
+}
+</script>
+</body>
+</html>

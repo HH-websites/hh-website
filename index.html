@@ -4,173 +4,197 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>H&amp;H Services vitrine</title>
-<meta name="claude:search" content="Vitrine de sites de um pequeno estúdio de criação de sites para escritórios e prestadores de serviço. O visitante vê modelos prontos por segmento e projetos de clientes, abre cada modelo e pede o seu pelo WhatsApp ou encomenda um site sob medida. Visual em tons de pedra, preto e vermelho tijolo, com cards em miniatura de cada site.">
+<meta name="claude:search" content="Vitrine de sites de um pequeno estúdio de criação de sites para pequenos negócios. O visitante vê prévias ao vivo de modelos prontos por segmento e de sites feitos para clientes, abre cada um e pede o seu pelo WhatsApp ou encomenda um sob medida. Visual escuro de tecnologia, preto e branco com verde menta, com notebook e celular mostrando os sites.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141414,#efece7);--soft:light-dark(#4a4744,#b9b4ad);--panel:light-dark(#fff,#221f1c);--line:light-dark(#141414,#3a3632);--brick:#c8371e;--brick2:light-dark(#a82c16,#e0583e);--wa:#1f9d55}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--k:#0b0b0c;--k2:#151517;--w:#ffffff;--mint:#b8f5d0;--mint2:#7fe3a9;--soft:#a1a1aa;--line:#2a2a2e;--ink:#0b0b0c;--isoft:#52525b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--k);color:var(--w);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-weight:800;line-height:1.05;margin:0 0 .5em}
-h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.02em}
-h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.015em}
-h3{font-size:20px;line-height:1.2}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.4vw,64px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.01em}
 p{margin:0 0 1em;max-width:62ch}
-.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px/1 "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-.btn.wa:hover{background:#178246;border-color:#178246}
+.light{background:var(--w);color:var(--ink)}
+.light p{color:var(--isoft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px/1 Inter,system-ui,sans-serif;text-decoration:none;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.btn.go{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.btn.go:hover{background:var(--mint2);border-color:var(--mint2)}
+.btn.dk{background:var(--ink);border-color:var(--ink);color:var(--w)}
 .btn.sm{min-height:44px;padding:0 16px;font-size:15px}
-.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--mint2);outline-offset:3px}
 
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
-nav .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
-.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--brick);color:#fff;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--mint);color:var(--ink);font-size:14px}
 .links{display:flex;gap:22px}
-.links a{text-decoration:none;font-weight:500}
-.links a:hover{color:var(--brick2)}
-@media(max-width:820px){.links{display:none}}
+.links a{text-decoration:none;color:var(--soft);font-weight:500}
+.links a:hover{color:var(--w)}
+@media(max-width:860px){.links{display:none}}
 
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-bottom:28px}
-.top p{color:var(--soft);font-size:clamp(17px,1.5vw,19px);margin:0}
-.top .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .lead{color:#d4d4d8;font-size:clamp(17px,1.6vw,20px)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.facts div{font-size:15px;color:var(--soft)}
+.facts b{display:block;font:700 34px/1 "Space Grotesk",sans-serif;color:var(--mint);margin-bottom:6px}
+.stage{position:relative;background:var(--mint);border-radius:24px;padding:clamp(20px,3vw,36px) clamp(20px,3vw,36px) clamp(56px,7vw,80px);min-height:320px}
+.laptop{background:#1c1c1f;border-radius:14px 14px 4px 4px;padding:10px 10px 12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.laptop .bar{display:flex;gap:6px;padding:0 4px 8px}
+.laptop .bar i{width:9px;height:9px;border-radius:50%;background:#3f3f46}
+.base{height:14px;margin:0 -4%;background:linear-gradient(#d4d4d8,#a1a1aa);border-radius:0 0 14px 14px}
+.phone{position:absolute;right:clamp(10px,3vw,30px);bottom:clamp(14px,2vw,24px);width:28%;max-width:170px;background:#1c1c1f;border-radius:24px;padding:8px;box-shadow:0 24px 40px -14px rgba(0,0,0,.55)}
+.scr{position:relative;overflow:hidden;background:#fff;border-radius:6px}
+.scr iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none}
+.laptop .scr{aspect-ratio:16/10}
+.phone .scr{aspect-ratio:9/18.5;border-radius:16px}
+.tag{position:absolute;left:clamp(20px,3vw,36px);bottom:clamp(16px,2vw,26px);font:600 14px Inter,sans-serif;color:var(--ink);background:var(--w);border-radius:999px;padding:6px 14px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin-bottom:26px}
 @media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
-
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
-.item{background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.item .pic{display:block;aspect-ratio:16/11;border-bottom:2px solid var(--line);background:var(--bg)}
-.item .pic svg{width:100%;height:100%;display:block}
-.item .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.item .kind{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
-.item .kind span{border:1.5px solid var(--line);border-radius:999px;padding:2px 10px}
-.item .kind .cli{background:var(--brick);border-color:var(--brick);color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #d4d4d8;background:#fff;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.item{background:#fff;border:1.5px solid #e4e4e7;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.item:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.item .pic{display:block;position:relative;background:#f4f4f5;border-bottom:1.5px solid #e4e4e7}
+.item .pic .scr{aspect-ratio:16/11;border-radius:0}
+.item .pic .soon{display:grid;place-items:center;aspect-ratio:16/11;color:var(--isoft);font-weight:600}
+.item .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;color:var(--ink)}
+.kind{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.kind span{border:1.5px solid #e4e4e7;border-radius:999px;padding:2px 10px;color:var(--isoft)}
+.kind .cli{background:var(--ink);border-color:var(--ink);color:var(--mint)}
 .item h3{margin:4px 0 0}
-.item p{font-size:15px;color:var(--soft);margin:0}
-.item .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
-.item .acts .btn{flex:1 1 130px}
-.item.custom{border-style:dashed;background:transparent;justify-content:center}
-.item.custom .body{justify-content:center;text-align:left}
+.item p{font-size:15px;color:var(--isoft);margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px}
+.acts .btn{flex:1 1 110px}
+.item.custom{border:2px dashed #a1a1aa;background:transparent;justify-content:center}
+.item.custom .body{justify-content:center}
 
-.dark{background:#141414;color:#efece7}
-.dark p{color:#c9c4bd}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:26px}
-.card{background:#1f1c1a;border:1.5px solid #3a3632;border-radius:14px;padding:22px}
-.card .ico{width:40px;height:40px;margin-bottom:14px;color:#f08a73}
-.card p{font-size:16px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--k2);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card .ico{width:38px;height:38px;margin-bottom:14px;color:var(--mint)}
+.card p{font-size:15px;color:var(--soft);margin:0}
 
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:26px;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
-.step{padding:20px;border-right:2px solid var(--line)}
-.step:last-child{border-right:0}
-.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brick);color:#fff;font-weight:800;margin-bottom:10px}
-.step p{font-size:16px;color:var(--soft);margin:0}
-@media(max-width:860px){.step{border-right:0;border-bottom:2px solid var(--line)}.step:last-child{border-bottom:0}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:28px}
+.step{border-top:3px solid var(--ink);padding-top:16px}
+.step .n{font:700 15px "Space Grotesk",sans-serif;color:var(--isoft);display:block;margin-bottom:8px}
+.step p{font-size:15px;margin:0}
 
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
-.person{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:16px;align-items:flex-start}
-.av{flex:none;width:60px;height:60px;border-radius:50%;background:var(--brick);color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}
+.person{background:var(--k2);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;gap:16px;align-items:flex-start}
+.av{flex:none;width:58px;height:58px;border-radius:14px;background:var(--mint);color:var(--ink);display:grid;place-items:center;font:700 24px "Space Grotesk",sans-serif}
 .person p{margin:0;color:var(--soft);font-size:16px}
 @media(max-width:720px){.duo{grid-template-columns:minmax(0,1fr)}}
 
-details{border-bottom:2px solid var(--line);padding:16px 0}
-details:first-of-type{border-top:2px solid var(--line)}
-summary{cursor:pointer;font-weight:700;font-size:19px;min-height:32px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details{border-bottom:1.5px solid #e4e4e7;padding:16px 0}
+details:first-of-type{border-top:1.5px solid #e4e4e7}
+summary{cursor:pointer;font-weight:600;font-size:18px;min-height:32px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--brick2);font-size:24px;line-height:1}
+summary::after{content:"+";font-size:24px;line-height:1}
 details[open] summary::after{content:"–"}
-details p{margin:10px 0 0;color:var(--soft)}
+details p{margin:10px 0 0}
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
 @media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr);gap:10px}}
 
-.cta{background:var(--brick);color:#fff}
+.cta{background:var(--mint);color:var(--ink)}
 .cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.cta p{color:#ffe3dc}
-form{background:#fff;color:#141414;border-radius:16px;padding:24px;display:grid;gap:14px}
-label{display:grid;gap:6px;font-weight:700;font-size:15px}
-input,select,textarea{font:16px "Schibsted Grotesk",system-ui,sans-serif;min-height:48px;padding:10px 14px;border:2px solid #141414;border-radius:10px;background:#fff;color:#141414;width:100%}
+.cta p{color:#1f3a2b}
+form{background:var(--ink);color:#fff;border-radius:18px;padding:24px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;min-height:48px;padding:10px 14px;border:1.5px solid #3f3f46;border-radius:10px;background:var(--k2);color:#fff;width:100%}
 textarea{min-height:90px;resize:vertical}
-.prev{font-size:14px;color:#4a4744;background:#f2efea;border-radius:10px;padding:12px;margin:0;max-width:none}
-.num{font-size:15px;color:#ffe3dc;margin-top:10px}
+.prev{font-size:14px;color:var(--soft);background:var(--k2);border-radius:10px;padding:12px;margin:0;max-width:none}
+.num{font-size:15px;margin-top:12px}
 @media(max-width:820px){.cta .wrap{grid-template-columns:minmax(0,1fr)}}
 
-footer{background:#141414;color:#b9b4ad;font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
-.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;width:58px;height:58px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .float svg{width:30px;height:30px}
+@media(prefers-reduced-motion:reduce){.item{transition:none}.item:hover{transform:none}}
 </style>
 </head>
 <body>
-
 <nav>
   <div class="in">
-    <a class="logo" href="#vitrine"><b>H&amp;H</b><span class="js-marca">H&amp;H Services</span></a>
+    <a class="logo" href="#inicio"><b>H&amp;H</b><span class="js-marca">H&amp;H Services</span></a>
     <div class="links">
-      <a href="#vitrine">Modelos</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#como">Como funciona</a>
-      <a href="#sobre">Quem somos</a>
-      <a href="#encomendar">Encomendar</a>
+      <a href="#vitrine">Vitrine</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#sobre">Quem somos</a><a href="#encomendar">Encomendar</a>
     </div>
-    <a class="btn wa sm js-wa" href="#encomendar">WhatsApp</a>
+    <a class="btn go sm js-wa" href="#encomendar">WhatsApp</a>
   </div>
 </nav>
 
-<main class="band" id="vitrine">
+<header class="band" id="inicio">
+  <div class="wrap hero">
+    <div>
+      <h1>Sites que colocam seu negócio no Google e no WhatsApp</h1>
+      <p class="lead">Escolha um modelo pronto ou peça um sob medida. Adaptamos com o seu nome, suas cores e seus serviços, e publicamos com domínio próprio.</p>
+      <div class="ctas"><a class="btn go" href="#vitrine">Ver a vitrine</a><a class="btn" href="#encomendar">Encomendar sob medida</a></div>
+      <div class="facts"><div><b id="n-mod"></b>modelos prontos</div><div><b id="n-cli"></b>site entregue</div><div><b>Zona sul</b>de São Paulo</div></div>
+    </div>
+    <div class="stage" aria-label="Prévia de um site no notebook e no celular">
+      <div class="laptop"><div class="bar"><i></i><i></i><i></i></div><div class="scr" data-src="modelos/company/index.html#p" data-w="1280"></div></div>
+      <div class="base"></div>
+      <div class="phone"><div class="scr" data-src="modelos/eletrica.html#p" data-w="390"></div></div>
+      <span class="tag">Prévias ao vivo dos sites</span>
+    </div>
+  </div>
+</header>
+
+<main class="band light" id="vitrine">
   <div class="wrap">
     <div class="top">
-      <div>
-        <h1>Escolha o site do seu negócio</h1>
-        <p>Abra os modelos, veja como ficam no celular e escolha um para adaptarmos com o seu nome, suas cores e seus serviços. Se nenhum servir, criamos um do zero.</p>
-      </div>
-      <div class="ctas"><a class="btn" href="#encomendar">Encomendar sob medida</a></div>
+      <div><h2>Vitrine</h2><p style="margin:0">Toque em um site para abrir e navegar. Gostou? Peça o seu com um clique.</p></div>
     </div>
     <div class="filters" role="group" aria-label="Filtrar">
       <button type="button" id="f-todos" data-f="todos" aria-pressed="true">Todos</button>
-      <button type="button" id="f-modelo" data-f="modelo" aria-pressed="false">Modelos prontos</button>
       <button type="button" id="f-cliente" data-f="cliente" aria-pressed="false">Feitos para clientes</button>
+      <button type="button" id="f-modelo" data-f="modelo" aria-pressed="false">Modelos prontos</button>
     </div>
     <div class="shelf" id="shelf"></div>
   </div>
 </main>
 
-<section class="band dark" id="servicos">
+<section class="band" id="servicos">
   <div class="wrap">
     <h2>O que entra no seu site</h2>
-    <p>Todo modelo vem adaptado ao seu negócio e pronto para o cliente encontrar você e chamar no WhatsApp.</p>
+    <p style="color:var(--soft)">Tudo que um negócio precisa para ser encontrado e chamado no celular.</p>
     <div class="grid" id="svc"></div>
   </div>
 </section>
 
-<section class="band" id="como">
+<section class="band light" id="como">
   <div class="wrap">
     <h2>Como funciona</h2>
-    <p>Do primeiro “oi” no WhatsApp até o site no ar, você acompanha cada passo.</p>
     <div class="steps" id="steps"></div>
   </div>
 </section>
 
-<section class="band" id="sobre" style="background:var(--panel)">
+<section class="band" id="sobre">
   <div class="wrap">
     <h2>Quem somos</h2>
-    <p>Somos dois irmãos da zona sul de São Paulo. Atendemos de perto, com conversa direta e preço de quem é do bairro.</p>
+    <p style="color:var(--soft)">Dois irmãos da zona sul de São Paulo. Atendimento direto, sem agência no meio.</p>
     <div class="duo">
       <div class="person"><div class="av">H</div><div><h3>Helber</h3><p>Desenvolvedor. Cuida da criação, do código, do domínio e da hospedagem de cada site.</p></div></div>
-      <div class="person"><div class="av" style="background:#141414">H</div><div><h3>Heitor</h3><p>Estudante de Análise e Desenvolvimento de Sistemas. É quem fala com você, entende o que o seu negócio precisa e acompanha o projeto.</p></div></div>
+      <div class="person"><div class="av" style="background:#fff">H</div><div><h3>Heitor</h3><p>Estudante de Análise e Desenvolvimento de Sistemas. É quem fala com você, entende o que o seu negócio precisa e acompanha o projeto.</p></div></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="duvidas">
+<section class="band light" id="duvidas">
   <div class="wrap faq">
     <div><h2>Dúvidas comuns</h2><p>Não achou sua resposta? Mande no WhatsApp.</p></div>
     <div id="faq"></div>
@@ -182,18 +206,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
     <div>
       <h2>Escolheu um modelo ou quer algo do seu jeito?</h2>
       <p>Preencha ao lado e a mensagem já sai pronta no WhatsApp. O orçamento é sem compromisso.</p>
-      <a class="btn js-wa" style="background:#fff;border-color:#fff;color:#141414" href="#encomendar">Abrir conversa direto</a>
+      <a class="btn dk js-wa" href="#encomendar">Abrir conversa direto</a>
       <p class="num">WhatsApp: <span class="js-num"></span></p>
     </div>
     <form id="f">
       <label for="nome">Seu nome<input id="nome" name="nome" autocomplete="name" placeholder="Ex.: Maria"></label>
       <label for="negocio">Nome do negócio<input id="negocio" name="negocio" placeholder="Ex.: Silva Contabilidade"></label>
-      <label for="modelo">Modelo
-        <select id="modelo" name="modelo"></select>
-      </label>
+      <label for="modelo">Modelo<select id="modelo" name="modelo"></select></label>
       <label for="obs">Algo a mais? (opcional)<textarea id="obs" name="obs" placeholder="Ex.: quero também e-mail com meu domínio"></textarea></label>
       <p class="prev" id="prev"></p>
-      <button class="btn wa" type="submit">Enviar pelo WhatsApp</button>
+      <button class="btn go" type="submit">Enviar pelo WhatsApp</button>
     </form>
   </div>
 </section>
@@ -201,7 +223,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
     <span>© 2026 <span class="js-marca">H&amp;H Services</span> · Criação de sites na zona sul de São Paulo</span>
-    <span>Modelos com nomes e dados fictícios, para demonstração.</span>
+    <span>Modelos com empresas e dados fictícios. Sites de clientes com contatos trocados por exemplos.</span>
   </div>
 </footer>
 
@@ -212,57 +234,54 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 {
   const HH = window.HH;
   // Vitrine: adicione clientes e modelos aqui.
-  // tipo: "cliente" ou "modelo". link vazio = ainda não publicado.
+  // tipo: "cliente" ou "modelo". link vazio = ainda não publicado. extra = segundo link (ex.: cartão).
   const itens = [
-    {id:'company', tipo:'cliente', nome:'Company', seg:'Cliente', entregas:['Landing page','Cartão digital'], desc:'Primeiro projeto da casa. Em produção, entra aqui com o link assim que for publicado.', link:'', cores:['#141414','#c8371e','#f5f1ea']},
-    {id:'eletrica', tipo:'modelo', nome:'Elétrica', seg:'Eletricistas e instaladores', entregas:['Landing page'], desc:'Serviços, área de atendimento, chamado de emergência e orçamento pelo WhatsApp.', link:'modelos/eletrica.html', cores:['#141414','#ffc400','#fff8dc']},
-    {id:'advocacia', tipo:'modelo', nome:'Advocacia', seg:'Escritórios de advocacia', entregas:['Site institucional'], desc:'Áreas de atuação, apresentação dos advogados, perguntas frequentes e agendamento de consulta.', link:'modelos/advocacia.html', cores:['#5a1626','#d9c7a7','#fbf8f3']},
-    {id:'contabilidade', tipo:'modelo', nome:'Contabilidade', seg:'Escritórios contábeis', entregas:['Site institucional'], desc:'Planos para MEI e empresas, abertura de empresa, lista de documentos e pedido de orçamento.', link:'modelos/contabilidade.html', cores:['#0b5f7a','#7fd3e6','#f3fafc']}
+    {tipo:'cliente', nome:'Company', seg:'Reformas e acabamentos', entregas:['Landing page','Cartão digital'], desc:'Site de uma página com serviços, etapas da obra e orçamento pelo WhatsApp, mais cartão de visita digital.', link:'modelos/company/index.html', extra:['Ver cartão','modelos/company/cartao/index.html']},
+    {tipo:'modelo', nome:'Elétrica', seg:'Eletricistas e instaladores', entregas:['Landing page'], desc:'Serviços, emergência 24 horas e orçamento pelo WhatsApp.', link:'modelos/eletrica.html'},
+    {tipo:'modelo', nome:'Advocacia', seg:'Escritórios de advocacia', entregas:['Site institucional'], desc:'Áreas de atuação, equipe e agendamento de consulta.', link:'modelos/advocacia.html'},
+    {tipo:'modelo', nome:'Contabilidade', seg:'Escritórios contábeis', entregas:['Site institucional'], desc:'Serviços para MEI e empresas, planos e pedido de orçamento.', link:'modelos/contabilidade.html'},
+    {tipo:'modelo', nome:'Informática', seg:'Assistência técnica e suporte', entregas:['Landing page'], desc:'Conserto de notebooks e celulares, redes e suporte para empresas.', link:'modelos/informatica.html'},
+    {tipo:'modelo', nome:'Clínica', seg:'Saúde e estética', entregas:['Landing page'], desc:'Tratamentos, primeira visita e agendamento de avaliação.', link:'modelos/clinica.html'},
+    {tipo:'modelo', nome:'Barbearia', seg:'Barbearias e salões', entregas:['Landing page'], desc:'Serviços, hora marcada e botão para o app de agendamento ou WhatsApp.', link:'modelos/barbearia.html'}
   ];
-
   const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const thumb = ([a,b,bg]) => `<svg viewBox="0 0 320 220" aria-hidden="true">
-    <rect width="320" height="220" fill="${bg}"/>
-    <rect x="0" y="0" width="320" height="22" fill="#e3ded7"/><circle cx="14" cy="11" r="4" fill="#c8371e"/><circle cx="28" cy="11" r="4" fill="#d9b13b"/><circle cx="42" cy="11" r="4" fill="#3a9c5a"/>
-    <rect x="58" y="6" width="200" height="10" rx="5" fill="#fff"/>
-    <rect x="0" y="22" width="320" height="96" fill="${a}"/>
-    <rect x="20" y="44" width="150" height="14" rx="3" fill="#fff"/><rect x="20" y="64" width="110" height="14" rx="3" fill="#fff" opacity=".85"/>
-    <rect x="20" y="88" width="72" height="18" rx="9" fill="${b}"/>
-    <circle cx="250" cy="70" r="34" fill="${b}" opacity=".9"/><rect x="228" y="60" width="44" height="20" rx="4" fill="${a}" opacity=".6"/>
-    <g fill="${a}" opacity=".18"><rect x="20" y="132" width="86" height="64" rx="8"/><rect x="117" y="132" width="86" height="64" rx="8"/><rect x="214" y="132" width="86" height="64" rx="8"/></g>
-    <g fill="${a}"><rect x="30" y="144" width="30" height="8" rx="4"/><rect x="127" y="144" width="30" height="8" rx="4"/><rect x="224" y="144" width="30" height="8" rx="4"/></g>
-    <g fill="${a}" opacity=".45"><rect x="30" y="160" width="62" height="5" rx="2.5"/><rect x="127" y="160" width="62" height="5" rx="2.5"/><rect x="224" y="160" width="62" height="5" rx="2.5"/><rect x="30" y="170" width="50" height="5" rx="2.5"/><rect x="127" y="170" width="50" height="5" rx="2.5"/><rect x="224" y="170" width="50" height="5" rx="2.5"/></g>
-  </svg>`;
-
   const quero = i => i.tipo==='cliente'
-    ? `Olá! Vi o site da ${i.nome} no portfólio da ${HH.marca} e quero um parecido para o meu negócio.`
-    : `Olá! Vi o modelo ${i.nome} no portfólio da ${HH.marca} e quero um site assim para o meu negócio.`;
-
+    ? `Olá! Vi o site da ${i.nome} na vitrine da ${HH.marca} e quero um parecido para o meu negócio.`
+    : `Olá! Vi o modelo ${i.nome} na vitrine da ${HH.marca} e quero um site assim para o meu negócio.`;
   const card = i => `<article class="item" data-t="${i.tipo}">
-      ${i.link?`<a class="pic" href="${esc(i.link)}" aria-label="Ver ${esc(i.nome)}">${thumb(i.cores)}</a>`:`<div class="pic">${thumb(i.cores)}</div>`}
+      ${i.link?`<a class="pic" href="${esc(i.link)}" aria-label="Abrir ${esc(i.nome)}"><div class="scr" data-src="${esc(i.link)}#p" data-w="1280"></div></a>`:`<div class="pic"><div class="soon">Em breve</div></div>`}
       <div class="body">
         <div class="kind">${i.tipo==='cliente'?'<span class="cli">Cliente</span>':'<span>Modelo pronto</span>'}${i.entregas.map(e=>`<span>${esc(e)}</span>`).join('')}</div>
         <h3>${esc(i.nome)}</h3>
         <p>${esc(i.seg)}. ${esc(i.desc)}</p>
         <div class="acts">
           ${i.link?`<a class="btn sm" href="${esc(i.link)}">Ver ${i.tipo==='cliente'?'site':'modelo'}</a>`:`<a class="btn sm" aria-disabled="true">Em breve</a>`}
-          <a class="btn wa sm" href="${HH.link(quero(i))}" target="_blank" rel="noopener">Quero este</a>
+          ${i.extra?`<a class="btn sm" href="${esc(i.extra[1])}">${esc(i.extra[0])}</a>`:''}
+          <a class="btn go sm" href="${HH.link(quero(i))}" target="_blank" rel="noopener">Quero este</a>
         </div>
       </div>
     </article>`;
   const custom = `<article class="item custom" data-t="modelo"><div class="body">
       <h3>Não achou o seu segmento?</h3>
-      <p>Criamos um site do zero para informática, assistência técnica, clínicas, oficinas e qualquer serviço.</p>
-      <div class="acts"><a class="btn sm" href="#encomendar">Encomendar sob medida</a></div>
+      <p>Criamos do zero para oficinas, escolas, lojas e qualquer serviço.</p>
+      <div class="acts"><a class="btn dk sm" href="#encomendar">Encomendar sob medida</a></div>
     </div></article>`;
-
   const shelf = document.getElementById('shelf');
   shelf.innerHTML = itens.map(card).join('') + custom;
+  document.getElementById('n-mod').textContent = itens.filter(i=>i.tipo==='modelo').length;
+  document.getElementById('n-cli').textContent = itens.filter(i=>i.tipo==='cliente').length;
   document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const f=b.dataset.f;
     shelf.querySelectorAll('.item').forEach(el=>{el.hidden = f!=='todos' && el.dataset.t!==f && !el.classList.contains('custom')});
   }));
+
+  // Prévias ao vivo: cada .scr recebe um iframe do site, reduzido para caber
+  const fit = s => { const f=s.firstElementChild; if(!f) return; const w=+s.dataset.w, k=s.clientWidth/w; f.style.width=w+'px'; f.style.height=(s.clientHeight/k)+'px'; f.style.transform=`scale(${k})`; };
+  const roScr = new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+  const ioScr = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const s=e.target; ioScr.unobserve(s);
+    const f=document.createElement('iframe'); f.src=s.dataset.src; f.tabIndex=-1; f.setAttribute('aria-hidden','true'); f.loading='lazy'; f.title=''; s.appendChild(f); fit(s); roScr.observe(s); }),{rootMargin:'300px'});
+  document.querySelectorAll('.scr[data-src]').forEach(s=>ioScr.observe(s));
 
   const ico = {
     page:'<svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="12" y="4" width="20" height="36" rx="4"/><path d="M17 12h10M17 18h10M17 24h6"/></svg>',
@@ -272,23 +291,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
     card:'<svg class="ico" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="10" width="36" height="24" rx="3"/><circle cx="14" cy="22" r="4"/><path d="M22 18h12M22 24h9"/></svg>'
   };
   const svc = [
-    ['page','Site no celular','Rápido, bonito e feito para quem pesquisa pelo telefone.'],
+    ['page','Feito para o celular','Rápido e fácil de usar para quem pesquisa pelo telefone.'],
     ['site','Domínio próprio','Seu endereço, como seunegocio.com.br, com hospedagem inclusa.'],
-    ['mail','E-mail profissional','contato@seunegocio.com.br configurado no celular e no computador.'],
-    ['map','Google Maps','Perfil da empresa no Google ligado ao site, com horário e fotos.'],
-    ['card','Cartão digital','Um cartão de visita com link para mandar no WhatsApp.']
+    ['mail','E-mail profissional','contato@seunegocio.com.br no celular e no computador.'],
+    ['map','Google Maps','Perfil da empresa no Google ligado ao site.'],
+    ['card','Cartão digital','Cartão de visita com link para mandar no WhatsApp.']
   ];
   document.getElementById('svc').innerHTML = svc.map(s=>`<div class="card">${ico[s[0]]}<h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
-
   const steps = [
-    ['Escolha','Você escolhe um modelo da vitrine ou pede um sob medida.'],
-    ['Proposta','Mandamos o orçamento fechado, com prazo e o que está incluído.'],
-    ['Criação','Adaptamos com seus textos, fotos e cores e mostramos antes de publicar.'],
-    ['No ar','Publicamos com domínio e hospedagem e ensinamos você a usar.'],
+    ['Escolha','Um modelo da vitrine ou um site sob medida.'],
+    ['Proposta','Orçamento fechado, com prazo e o que está incluído.'],
+    ['Criação','Adaptamos com seus textos, fotos e cores e mostramos antes.'],
+    ['No ar','Publicamos com domínio e hospedagem e ensinamos a usar.'],
     ['Suporte','Ajustes quando precisar, sem sumir depois da entrega.']
   ];
-  document.getElementById('steps').innerHTML = steps.map((s,i)=>`<div class="step"><span class="n">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-
+  document.getElementById('steps').innerHTML = steps.map((s,i)=>`<div class="step"><span class="n">Passo ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
   const faq = [
     ['Quanto custa um site?','Depende do modelo e do que ele precisa ter. Depois de uma conversa rápida mandamos um orçamento fechado, sem surpresa.'],
     ['O modelo fica igual ao da vitrine?','Não. O modelo é o ponto de partida. Trocamos nome, cores, textos, fotos e serviços para ficar com a cara do seu negócio.'],
@@ -302,12 +319,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
   sel.innerHTML = ['Ainda não sei, quero conversar','Sob medida, do zero',...itens.filter(i=>i.tipo==='modelo').map(i=>'Modelo '+i.nome)].map(o=>`<option>${esc(o)}</option>`).join('');
   document.querySelectorAll('.js-marca').forEach(e=>e.textContent=HH.marca);
   document.querySelectorAll('.js-num').forEach(e=>e.textContent=HH.whatsappTexto);
-  document.querySelectorAll('.js-wa').forEach(a=>{a.href=HH.link(`Olá! Vi o portfólio da ${HH.marca} e quero saber mais sobre a criação de um site.`);a.target='_blank';a.rel='noopener'});
-
+  document.querySelectorAll('.js-wa').forEach(a=>{a.href=HH.link(`Olá! Vi a vitrine da ${HH.marca} e quero saber mais sobre a criação de um site.`);a.target='_blank';a.rel='noopener'});
   const $ = id => document.getElementById(id);
   const msg = () => {
     const n=$('nome').value.trim(), g=$('negocio').value.trim(), m=$('modelo').value, o=$('obs').value.trim();
-    return `Olá! ${n?`Meu nome é ${n}`:'Tudo bem?'}${g?`, sou do ${g}`:''}. Vi o portfólio da ${HH.marca}. Interesse: ${m}.${o?` ${o}`:''} Pode me passar um orçamento?`;
+    return `Olá! ${n?`Meu nome é ${n}`:'Tudo bem?'}${g?`, sou do ${g}`:''}. Vi a vitrine da ${HH.marca}. Interesse: ${m}.${o?` ${o}`:''} Pode me passar um orçamento?`;
   };
   const upd = () => { $('prev').textContent = 'Mensagem: ' + msg(); };
   ['nome','negocio','modelo','obs'].forEach(i=>$(i).addEventListener('input',upd));

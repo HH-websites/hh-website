@@ -11,3 +11,9 @@ Site estático, sem build. Para publicar, basta servir a pasta (GitHub Pages, Ne
 ## Adicionar um projeto ou modelo
 
 No fim do `index.html`, edite a lista `itens`. Cada item tem `tipo` (`cliente` ou `modelo`), nome, segmento, link e cores da miniatura.
+
+## Sites de clientes
+
+`modelos/company/` é uma cópia do site da Company (repositório próprio `company-reformas`) para exibir na vitrine, com nome do responsável, telefones, e-mail e posts do Instagram trocados por dados de exemplo. Ao atualizar o site original, copie de novo e repita essa troca.
+
+As prévias da vitrine abrem cada página com `#p`, que esconde a faixa de demonstração.
