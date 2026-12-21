@@ -37,15 +37,17 @@ nav .in{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
 .logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
 .logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--mint);color:var(--ink);font-size:14px}
 .links{display:flex;gap:22px}
-.links a{text-decoration:none;color:var(--soft);font-weight:500}
+.links a{text-decoration:none;color:var(--soft);font-weight:500;white-space:nowrap}
+.logo span{white-space:nowrap}
+.menu{display:none;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #3f3f46;background:transparent;color:var(--w);font:600 15px Inter,sans-serif;cursor:pointer}
 .links a:hover{color:var(--w)}
-@media(max-width:860px){.links{display:none}}
+@media(max-width:1100px){.menu{display:inline-flex;align-items:center}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--k);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 14px}.links.open{display:flex}.links a{padding:12px 0;font-size:18px;border-bottom:1px solid var(--line)}nav .in{position:relative}}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .hero .lead{color:#d4d4d8;font-size:clamp(17px,1.6vw,20px)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
-.facts div{font-size:15px;color:var(--soft)}
+.facts div{font-size:15px;color:var(--soft);white-space:nowrap}
 .facts b{display:block;font:700 34px/1 "Space Grotesk",sans-serif;color:var(--mint);margin-bottom:6px}
 .stage{position:relative;background:var(--mint);border-radius:24px;padding:clamp(20px,3vw,36px) clamp(20px,3vw,36px) clamp(56px,7vw,80px);min-height:320px}
 .laptop{background:#1c1c1f;border-radius:14px 14px 4px 4px;padding:10px 10px 12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
@@ -150,9 +152,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <nav>
   <div class="in">
     <a class="logo" href="#inicio"><b>H&amp;H</b><span class="js-marca">H&amp;H Services</span></a>
-    <div class="links">
+    <div class="links" id="links">
       <a href="#vitrine">Vitrine</a><a href="studio.html">Studio</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#sobre">Quem somos</a><a href="#encomendar">Encomendar</a>
     </div>
+    <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
     <a class="btn go sm js-wa" href="#encomendar">WhatsApp</a>
   </div>
 </nav>
@@ -298,6 +301,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
     const f=b.dataset.f;
     shelf.querySelectorAll('.item').forEach(el=>{el.hidden = f!=='todos' && el.dataset.t!==f && !el.classList.contains('custom')});
   }));
+
+  // Menu do celular
+  const mb = document.getElementById('menu'), lk = document.getElementById('links');
+  mb.addEventListener('click', () => { const o = lk.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Fechar' : 'Menu'; });
+  lk.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { lk.classList.remove('open'); mb.setAttribute('aria-expanded', false); mb.textContent = 'Menu'; }));
 
   // Animações
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
