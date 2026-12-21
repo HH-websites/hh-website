@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo Contabilidade</title>
+<meta name="claude:search" content="Modelo de demonstração de site para contabilidade, com empresa fictícia. Mostra serviços, diferenciais, perguntas frequentes e contato por WhatsApp, com uma faixa no topo para voltar à vitrine ou pedir este modelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1417);--ink:light-dark(#0e1b20,#e6f2f5);--soft:light-dark(#43545b,#a7bcc2);--panel:light-dark(#e8f6fa,#13232a);--main:#0b5f7a;--acc:#7fd3e6;--accink:#0e1b20}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Manrope",Georgia,system-ui,serif;font-weight:800;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.demo{position:sticky;top:0;z-index:9;background:#141414;color:#efece7;font:500 14px/1.3 system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px max(5vw,16px)}
+.demo span{margin-right:auto}
+.demo a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #efece7;text-decoration:none;font-weight:700}
+.demo a.q{background:#1f9d55;border-color:#1f9d55;color:#fff}
+header.nav{display:flex;align-items:center;gap:16px;padding:16px max(5vw,16px);border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.brand{font-family:"Manrope",Georgia,serif;font-weight:800;font-size:21px;margin-right:auto;text-decoration:none}
+.nav nav{display:flex;gap:20px}.nav nav a{text-decoration:none}
+@media(max-width:760px){.nav nav{display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--acc);color:var(--accink);border:2px solid var(--acc)}
+.btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.hero{background:var(--main);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:color-mix(in srgb,#fff 82%,var(--main));font-size:clamp(17px,1.5vw,19px)}
+.hero ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.hero li{border:1.5px solid color-mix(in srgb,#fff 40%,transparent);border-radius:999px;padding:4px 12px;font-size:14px}
+.hero svg{width:100%;height:auto;display:block}
+.btn svg{width:20px!important;height:20px;flex:none}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:24px}
+.s{background:var(--panel);border-radius:14px;padding:22px}
+.s h3::before{content:"";display:block;width:28px;height:28px;border-radius:8px;background:var(--main);margin-bottom:14px}
+.s p,.x p{margin:0;color:var(--soft);font-size:16px}
+.x{border-top:3px solid var(--main);padding-top:16px}
+details{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
+details p{margin:8px 0 0;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:10px}}
+.contact{background:var(--main);color:#fff}
+.contact .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.contact p{margin:0;color:color-mix(in srgb,#fff 82%,var(--main))}
+footer{font-size:14px;color:var(--soft);padding:22px max(5vw,16px)}
+.sample{font-size:14px;color:var(--soft);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="demo"><span>Modelo de demonstração da <b class="js-marca">H&amp;H Services</b>. Empresa e dados fictícios.</span><a href="../index.html#vitrine">Voltar à vitrine</a><a class="q" id="quero" href="../index.html#encomendar">Quero este modelo</a></div>
+<header class="nav"><a class="brand" href="#">Conta Clara Contabilidade</a><nav><a href="#servicos">Serviços</a><a href="#mais">Planos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav></header>
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Contabilidade para MEI e pequenas empresas, sem complicação</h1>
+      <p>Abertura de empresa, impostos em dia, folha de pagamento e declaração de imposto de renda, com atendimento pelo WhatsApp.</p>
+      <div class="ctas"><a class="btn" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-3.5-.9-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.3 1.6Z"/></svg>Pedir orçamento</a><a class="btn alt" href="#servicos">Ver serviços</a></div>
+      <ul><li>Abertura de empresa</li><li>Simples Nacional e MEI</li><li>Atendimento pelo WhatsApp</li></ul>
+    </div>
+    <svg viewBox="0 0 480 380" role="img" aria-label="Ilustração de um painel com gráfico de barras crescente, uma calculadora e um documento">
+<rect width="480" height="380" rx="20" fill="#0b5f7a"/>
+<rect x="40" y="50" width="280" height="200" rx="14" fill="#fff"/>
+<g fill="#7fd3e6"><rect x="70" y="170" width="30" height="50" rx="4"/><rect x="118" y="140" width="30" height="80" rx="4"/><rect x="166" y="150" width="30" height="70" rx="4"/><rect x="214" y="105" width="30" height="115" rx="4"/><rect x="262" y="70" width="30" height="150" rx="4"/></g>
+<path d="M85 160L133 130L181 140L229 95L277 60" stroke="#0b5f7a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="60" y="66" width="90" height="10" rx="5" fill="#0e1b20"/>
+<rect x="290" y="150" width="140" height="190" rx="16" fill="#0e1b20"/>
+<rect x="306" y="166" width="108" height="40" rx="6" fill="#7fd3e6"/>
+<g fill="#2f4850"><rect x="306" y="218" width="30" height="30" rx="6"/><rect x="344" y="218" width="30" height="30" rx="6"/><rect x="382" y="218" width="30" height="30" rx="6"/><rect x="306" y="256" width="30" height="30" rx="6"/><rect x="344" y="256" width="30" height="30" rx="6"/><rect x="382" y="256" width="30" height="30" rx="6"/><rect x="306" y="294" width="30" height="30" rx="6"/><rect x="344" y="294" width="30" height="30" rx="6"/><rect x="382" y="294" width="30" height="30" rx="6"/></g>
+<rect x="382" y="294" width="30" height="30" rx="6" fill="#ffb347"/>
+<rect x="60" y="270" width="200" height="80" rx="10" fill="#e8f6fa"/><path d="M80 292h110M80 310h150M80 328h90" stroke="#43545b" stroke-width="6" stroke-linecap="round"/>
+</svg>
+  </div>
+</section>
+<section class="band" id="servicos"><div class="wrap"><h2>Serviços</h2><div class="grid"><div class="s"><h3>Abertura de empresa</h3><p>Escolha do tipo de empresa, CNPJ, inscrições e alvará.</p></div><div class="s"><h3>MEI</h3><p>Declaração anual, guia mensal em dia e migração para ME quando crescer.</p></div><div class="s"><h3>Impostos</h3><p>Apuração do Simples Nacional e entrega das obrigações no prazo.</p></div><div class="s"><h3>Folha de pagamento</h3><p>Admissão, holerite, férias, 13º e eSocial.</p></div><div class="s"><h3>Pró-labore</h3><p>Cálculo do pró-labore e planejamento para pagar menos imposto dentro da lei.</p></div><div class="s"><h3>Imposto de renda</h3><p>Declaração de pessoa física para sócios e autônomos.</p></div></div></div></section>
+<section class="band" id="mais" style="background:var(--panel)"><div class="wrap"><h2>Planos</h2><div class="grid"><div class="x"><h3>MEI</h3><p>Para quem fatura até o limite do MEI e quer tudo em dia.</p></div><div class="x"><h3>Empresa de serviço</h3><p>Simples Nacional, pró-labore e obrigações mensais.</p></div><div class="x"><h3>Empresa com funcionários</h3><p>Tudo do plano anterior mais folha de pagamento.</p></div></div></div></section>
+<section class="band" id="duvidas"><div class="wrap two"><div><h2>Dúvidas frequentes</h2></div><div><details><summary>Quanto custa abrir uma empresa?</summary><p>Depende do tipo de empresa e da cidade. Mandamos o valor fechado depois de entender o seu negócio.</p></details><details><summary>Vocês atendem fora de São Paulo?</summary><p>Sim. Todo o atendimento pode ser online.</p></details><details><summary>Posso trocar de contador?</summary><p>Sim. Cuidamos da troca e pegamos os documentos com o contador anterior.</p></details></div></div></section>
+<section class="band contact" id="contato"><div class="wrap">
+  <div><h2>Fale com a gente</h2><p>WhatsApp (11) 95555-0000 · Rua Exemplo, 100, Vila Santa Catarina, São Paulo</p></div>
+  <a class="btn" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-3.5-.9-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.3 1.6Z"/></svg>Pedir orçamento</a>
+</div></section>
+<footer>© 2026 Conta Clara Contabilidade · Site de exemplo, telefone e endereço fictícios.</footer>
+<script src="../config.js"></script>
+<script>
+{
+  const HH = window.HH;
+  document.querySelectorAll('.js-marca').forEach(e=>e.textContent=HH.marca);
+  const q = document.getElementById('quero');
+  q.href = HH.link('Olá! Vi o modelo Contabilidade no portfólio da ' + HH.marca + ' e quero um site assim para o meu negócio.');
+  q.target = '_blank'; q.rel = 'noopener';
+}
+</script>
+</body>
+</html>
