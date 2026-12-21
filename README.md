@@ -21,3 +21,7 @@ As prévias da vitrine abrem cada página com `#p`, que esconde a faixa de demon
 ## Modelos
 
 Cada modelo tem visual próprio e usa `modelos/demo.js` para a faixa de demonstração e as animações de entrada (elementos com `data-r`).
+
+## Studio
+
+`studio.html` deixa o cliente escolher um modelo e trocar nome, título, frase, WhatsApp e cor, com prévia ao vivo, e mandar o resultado pelo WhatsApp. Nos modelos, os campos editáveis têm `data-s` (`marca`, `titulo`, `sub`, `fone`) e a cor principal é a variável CSS indicada em `data-cor` no `<body>`. `studio.html#eletrica` abre já com um modelo escolhido.

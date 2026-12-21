@@ -73,14 +73,14 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:14p
 @media(prefers-reduced-motion:reduce){.dash,.bars i,.plan{animation:none}}
 </style>
 </head>
-<body data-modelo="Contabilidade">
-<header><a class="brand" href="#"><i></i>Conta Clara</a><nav><a href="#planos">Planos</a><a href="#servicos">Serviços</a><a href="#trocar">Trocar de contador</a></nav><a class="btn" href="#contato">Orçamento</a></header>
+<body data-cor="--b" data-modelo="Contabilidade">
+<header><a class="brand" href="#"><i></i><span data-s="marca">Conta Clara</span></a><nav><a href="#planos">Planos</a><a href="#servicos">Serviços</a><a href="#trocar">Trocar de contador</a></nav><a class="btn" href="#contato">Orçamento</a></header>
 <section class="band hero">
   <div class="wrap">
     <div>
       <span class="pill" data-r><i></i>Atendimento 100% pelo WhatsApp</span>
-      <h1 data-r style="--d:.1s">Sua empresa em dia, sem você virar contador</h1>
-      <p data-r style="--d:.2s">Abertura de empresa, impostos, folha e imposto de renda para MEI e pequenas empresas. Tudo explicado em português simples.</p>
+      <h1 data-s="titulo" data-r style="--d:.1s">Sua empresa em dia, sem você virar contador</h1>
+      <p data-s="sub" data-r style="--d:.2s">Abertura de empresa, impostos, folha e imposto de renda para MEI e pequenas empresas. Tudo explicado em português simples.</p>
       <div class="ctas" data-r style="--d:.3s"><a class="btn" href="#planos">Encontrar meu plano</a><a class="btn lt" href="#contato">Falar com contador</a></div>
     </div>
     <div class="dash" data-r style="--d:.2s" aria-label="Exemplo de painel do cliente">
@@ -124,10 +124,10 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:14p
 </section>
 <section class="band end" id="contato">
   <h2 data-r>Peça seu orçamento</h2>
-  <p data-r>WhatsApp (11) 95555-0000 · Rua Exemplo, 300, Vila Santa Catarina</p>
+  <p data-r>WhatsApp <span data-s="fone">(11) 95555-0000</span> · Rua Exemplo, 300, Vila Santa Catarina</p>
   <a class="btn" href="#contato" data-r>Falar com um contador</a>
 </section>
-<footer>© 2026 Conta Clara Contabilidade · Site de exemplo, telefone, endereço e painel fictícios.</footer>
+<footer>© 2026 <span data-s="marca">Conta Clara</span> · Site de exemplo, telefone, endereço e painel fictícios.</footer>
 <script src="../config.js"></script>
 <script>
 {

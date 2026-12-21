@@ -66,18 +66,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media(prefers-reduced-motion:reduce){.stripe,.ticker div,.bolt path,.live i{animation:none}}
 </style>
 </head>
-<body data-modelo="Elétrica">
+<body data-cor="--y" data-modelo="Elétrica">
 <header>
-  <a class="brand" href="#"><svg viewBox="0 0 24 24" fill="#ffd400"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>Volt Certo</a>
+  <a class="brand" href="#"><svg viewBox="0 0 24 24" fill="#ffd400"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg><span data-s="marca">Volt Certo</span></a>
   <nav><a href="#servicos">Serviços</a><a href="#bairros">Bairros</a><a href="#contato">Contato</a></nav>
-  <a class="call" href="#contato">(11) 95555-0000</a>
+  <a class="call" href="#contato"><span data-s="fone">(11) 95555-0000</span></a>
 </header>
 <div class="stripe"></div>
 <section class="band hero">
   <div class="wrap">
     <div>
-      <h1 data-r>Faltou luz? A gente resolve hoje.</h1>
-      <p data-r style="--d:.15s">Eletricista para casas, comércios e condomínios na zona sul. Instalação, reparo e quadro de energia com segurança e preço antes de começar.</p>
+      <h1 data-s="titulo" data-r>Faltou luz? A gente resolve hoje.</h1>
+      <p data-s="sub" data-r style="--d:.15s">Eletricista para casas, comércios e condomínios na zona sul. Instalação, reparo e quadro de energia com segurança e preço antes de começar.</p>
       <div class="ctas" data-r style="--d:.3s"><a class="btn" href="#contato">Chamar no WhatsApp</a><a class="btn ghost" href="#servicos">Ver serviços</a></div>
     </div>
     <svg class="bolt" viewBox="0 0 200 300" aria-hidden="true"><path d="M120 0 20 170h70l-20 130L180 110h-72z" fill="#111"/></svg>
@@ -110,10 +110,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <div class="stripe"></div>
 <section class="band hero" id="contato">
   <div class="wrap">
-    <div data-r><h2>Mande uma foto e receba o orçamento</h2><p>WhatsApp (11) 95555-0000 · Rua Exemplo, 100, Vila Santa Catarina</p><div class="ctas"><a class="btn" href="#contato">Chamar no WhatsApp</a></div></div>
+    <div data-r><h2>Mande uma foto e receba o orçamento</h2><p>WhatsApp <span data-s="fone">(11) 95555-0000</span> · Rua Exemplo, 100, Vila Santa Catarina</p><div class="ctas"><a class="btn" href="#contato">Chamar no WhatsApp</a></div></div>
   </div>
 </section>
-<footer><div class="wrap"><span>© 2026 Volt Certo Elétrica</span><span>Site de exemplo, telefone e endereço fictícios.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 <span data-s="marca">Volt Certo</span></span><span>Site de exemplo, telefone e endereço fictícios.</span></div></footer>
 <script src="../config.js"></script>
 <script>
 {

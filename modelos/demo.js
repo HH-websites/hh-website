@@ -26,3 +26,31 @@
   }, { threshold: 0.12 });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+// Studio: recebe nome, textos, cor e telefone da página studio.html
+(function () {
+  var cor = document.body.dataset.cor;
+  var root = document.documentElement;
+  function txt(k) { var e = document.querySelector('[data-s="' + k + '"]'); return e ? e.textContent.trim() : ''; }
+  var orig = {};
+  ['marca', 'titulo', 'sub', 'fone'].forEach(function (k) {
+    orig[k] = Array.prototype.map.call(document.querySelectorAll('[data-s="' + k + '"]'), function (e) { return e.innerHTML; });
+  });
+  window.addEventListener('message', function (ev) {
+    var c = ev.data && ev.data.hh;
+    if (!c) return;
+    ['marca', 'titulo', 'sub', 'fone'].forEach(function (k) {
+      document.querySelectorAll('[data-s="' + k + '"]').forEach(function (e, i) {
+        var o = orig[k][i], tmp = document.createElement('div'); tmp.innerHTML = o;
+        if (!c[k] || c[k] === tmp.textContent.trim()) e.innerHTML = o; else e.textContent = c[k];
+      });
+    });
+    if (c.cor && cor) root.style.setProperty(cor, c.cor);
+  });
+  if (window.parent !== window) {
+    window.parent.postMessage({ hhDefaults: {
+      marca: txt('marca'), titulo: txt('titulo'), sub: txt('sub'), fone: txt('fone'),
+      cor: cor ? getComputedStyle(root).getPropertyValue(cor).trim() : ''
+    } }, '*');
+  }
+})();

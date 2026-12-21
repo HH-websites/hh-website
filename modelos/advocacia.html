@@ -76,17 +76,17 @@ footer{padding:26px max(6vw,16px);font-size:15px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){.hero em::after{animation:none;transform:none}.arch .sc,.panel{animation:none}}
 </style>
 </head>
-<body data-modelo="Advocacia">
+<body data-cor="--wine" data-modelo="Advocacia">
 <header>
   <nav><a href="#areas">Áreas</a><a href="#equipe">Equipe</a></nav>
-  <a class="mono" href="#"><b>M&amp;C</b><span>Moreira &amp; Campos</span></a>
+  <a class="mono" href="#"><b>M&amp;C</b><span data-s="marca">Moreira &amp; Campos</span></a>
   <nav><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a></nav>
 </header>
 <section class="band hero">
   <div class="wrap">
     <div>
-      <h1 data-r>Seu direito explicado com <em>clareza</em></h1>
-      <p data-r style="--d:.15s">Advocacia trabalhista, de família, do consumidor e previdenciária. Você entende cada passo do seu caso, do primeiro contato até a solução.</p>
+      <h1 data-s="titulo" data-r>Seu direito explicado com <em>clareza</em></h1>
+      <p data-s="sub" data-r style="--d:.15s">Advocacia trabalhista, de família, do consumidor e previdenciária. Você entende cada passo do seu caso, do primeiro contato até a solução.</p>
       <div class="ctas" data-r style="--d:.3s"><a class="btn" href="#contato">Agendar consulta</a><a class="btn line" href="#areas">Áreas de atuação</a></div>
     </div>
     <div class="arch" data-r style="--d:.2s">
@@ -141,11 +141,11 @@ footer{padding:26px max(6vw,16px);font-size:15px;color:var(--soft)}
 </section>
 <section class="band contact" id="contato">
   <div class="wrap">
-    <div data-r><h2>Agende sua consulta</h2><p>WhatsApp (11) 95555-0000 · Av. Exemplo, 200, sala 12, Jabaquara</p></div>
+    <div data-r><h2>Agende sua consulta</h2><p>WhatsApp <span data-s="fone">(11) 95555-0000</span> · Av. Exemplo, 200, sala 12, Jabaquara</p></div>
     <a class="btn" href="#contato" data-r style="--d:.15s">Falar com o escritório</a>
   </div>
 </section>
-<footer>© 2026 Moreira &amp; Campos Advocacia · Site de exemplo, nomes, telefone e endereço fictícios.</footer>
+<footer>© 2026 <span data-s="marca">Moreira &amp; Campos</span> · Site de exemplo, nomes, telefone e endereço fictícios.</footer>
 <script src="../config.js"></script>
 <script>
 {

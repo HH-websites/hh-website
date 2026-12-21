@@ -64,13 +64,13 @@ footer{border-top:2px solid var(--es);padding:24px max(5vw,16px);font-size:14px;
 @media(prefers-reduced-motion:reduce){.pole .glass,.scissor{animation:none}}
 </style>
 </head>
-<body data-modelo="Barbearia">
-<header><a class="brand" href="#">Navalha de Ouro<small>Barbearia desde sempre</small></a><nav><a href="#servicos">Serviços</a><a href="#horarios">Horários</a><a href="#agendar">Agendar</a></nav></header>
+<body data-cor="--red" data-modelo="Barbearia">
+<header><a class="brand" href="#"><span data-s="marca">Navalha de Ouro</span><small>Barbearia desde sempre</small></a><nav><a href="#servicos">Serviços</a><a href="#horarios">Horários</a><a href="#agendar">Agendar</a></nav></header>
 <section class="band hero">
   <div class="wrap">
     <div>
-      <h1 data-r>Corte na régua.<br><span>Barba no capricho.</span></h1>
-      <p data-r style="--d:.15s">Hora marcada, café passado e o corte do jeito que você pediu. Agende pelo WhatsApp ou pelo aplicativo.</p>
+      <h1 data-s="titulo" data-r>Corte na régua.<br><span>Barba no capricho.</span></h1>
+      <p data-s="sub" data-r style="--d:.15s">Hora marcada, café passado e o corte do jeito que você pediu. Agende pelo WhatsApp ou pelo aplicativo.</p>
       <div class="ctas" data-r style="--d:.3s"><a class="btn" href="#agendar">Agendar horário</a><a class="btn o" href="#servicos">Ver preços</a></div>
     </div>
     <div class="pole" aria-hidden="true"><div class="cap"></div><div class="glass"></div><div class="base"></div></div>
@@ -86,7 +86,7 @@ footer{border-top:2px solid var(--es);padding:24px max(5vw,16px);font-size:14px;
 <section class="band dark" id="horarios">
   <div class="wrap">
     <div class="board" data-r><div><span>Ter a sex</span><span>9h às 20h</span></div><div><span>Sábado</span><span>8h às 18h</span></div><div><span>Dom e seg</span><span>Fechado</span></div></div>
-    <div data-r style="--d:.15s" id="agendar"><h2>Garanta seu horário</h2><p>Escolha como prefere agendar. Com hora marcada você chega e senta na cadeira, sem fila.</p><div class="ctas"><a class="btn" href="#agendar">WhatsApp</a><a class="btn o" href="#agendar">Aplicativo de agenda</a></div><p style="margin-top:16px;font-size:15px">(11) 95555-0000 · Rua Exemplo, 600, Americanópolis</p></div>
+    <div data-r style="--d:.15s" id="agendar"><h2>Garanta seu horário</h2><p>Escolha como prefere agendar. Com hora marcada você chega e senta na cadeira, sem fila.</p><div class="ctas"><a class="btn" href="#agendar">WhatsApp</a><a class="btn o" href="#agendar">Aplicativo de agenda</a></div><p style="margin-top:16px;font-size:15px"><span data-s="fone">(11) 95555-0000</span> · Rua Exemplo, 600, Americanópolis</p></div>
   </div>
 </section>
 <section class="band">
@@ -95,7 +95,7 @@ footer{border-top:2px solid var(--es);padding:24px max(5vw,16px);font-size:14px;
     <div class="why" data-r><div><h3>Hora marcada</h3><p>Chegou, sentou. Sem esperar.</p></div><div><h3>Ambiente</h3><p>Café, música boa e futebol na TV.</p></div><div><h3>Lembrete</h3><p>Aviso no WhatsApp antes do seu horário.</p></div></div>
   </div>
 </section>
-<footer>© 2026 Navalha de Ouro Barbearia · Site de exemplo, preços, telefone e endereço fictícios.</footer>
+<footer>© 2026 <span data-s="marca">Navalha de Ouro</span> · Site de exemplo, preços, telefone e endereço fictícios.</footer>
 <script src="../config.js"></script>
 <script>
 {

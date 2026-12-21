@@ -67,13 +67,13 @@ footer{padding:26px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 @media(prefers-reduced-motion:reduce){.blob,.leaf{animation:none}.car{scroll-behavior:auto}}
 </style>
 </head>
-<body data-modelo="Clínica">
-<header><a class="brand" href="#">Viva Bem</a><nav><a href="#tratamentos">Tratamentos</a><a href="#visita">Primeira visita</a><a href="#agendar">Agendar</a></nav><a class="btn" href="#agendar" style="min-height:44px;padding:0 20px">Agendar</a></header>
+<body data-cor="--rose" data-modelo="Clínica">
+<header><a class="brand" href="#"><span data-s="marca">Viva Bem</span></a><nav><a href="#tratamentos">Tratamentos</a><a href="#visita">Primeira visita</a><a href="#agendar">Agendar</a></nav><a class="btn" href="#agendar" style="min-height:44px;padding:0 20px">Agendar</a></header>
 <section class="band hero" style="padding-top:20px">
   <div class="wrap">
     <div>
-      <h1 data-r>Cuidar de você pode ser leve</h1>
-      <p data-r style="--d:.12s">Fisioterapia, pilates, estética e nutrição perto de casa, com profissionais habilitados e horários que cabem na sua rotina.</p>
+      <h1 data-s="titulo" data-r>Cuidar de você pode ser leve</h1>
+      <p data-s="sub" data-r style="--d:.12s">Fisioterapia, pilates, estética e nutrição perto de casa, com profissionais habilitados e horários que cabem na sua rotina.</p>
       <div class="ctas" data-r style="--d:.24s"><a class="btn" href="#agendar">Agendar avaliação</a><a class="btn soft" href="#tratamentos">Ver tratamentos</a></div>
       <div class="trust" data-r style="--d:.36s"><span>Profissionais habilitados</span><span>Noite e sábado</span><span>Convênios</span></div>
     </div>
@@ -109,7 +109,7 @@ footer{padding:26px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
     <div data-r>
       <h2>Horários</h2>
       <table class="hours"><tr><td>Segunda a sexta</td><td>7h às 21h</td></tr><tr><td>Sábado</td><td>8h às 14h</td></tr><tr><td>Domingo</td><td>Fechado</td></tr></table>
-      <p style="margin-top:18px;color:var(--soft)">WhatsApp (11) 95555-0000 · Rua Exemplo, 500, Cidade Ademar</p>
+      <p style="margin-top:18px;color:var(--soft)">WhatsApp <span data-s="fone">(11) 95555-0000</span> · Rua Exemplo, 500, Cidade Ademar</p>
     </div>
     <form class="form" id="f" data-r style="--d:.12s">
       <h3 style="margin:0">Agende pelo WhatsApp</h3>
@@ -120,7 +120,7 @@ footer{padding:26px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
     </form>
   </div>
 </section>
-<footer>© 2026 Clínica Viva Bem · Site de exemplo, telefone, endereço e horários fictícios.</footer>
+<footer>© 2026 <span data-s="marca">Viva Bem</span> · Site de exemplo, telefone, endereço e horários fictícios.</footer>
 <script src="../config.js"></script>
 <script>
 {

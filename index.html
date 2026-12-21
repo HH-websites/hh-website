@@ -151,7 +151,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
   <div class="in">
     <a class="logo" href="#inicio"><b>H&amp;H</b><span class="js-marca">H&amp;H Services</span></a>
     <div class="links">
-      <a href="#vitrine">Vitrine</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#sobre">Quem somos</a><a href="#encomendar">Encomendar</a>
+      <a href="#vitrine">Vitrine</a><a href="studio.html">Studio</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#sobre">Quem somos</a><a href="#encomendar">Encomendar</a>
     </div>
     <a class="btn go sm js-wa" href="#encomendar">WhatsApp</a>
   </div>
@@ -163,13 +163,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
       <h1 data-r>Sites que colocam seu negócio no Google e no WhatsApp</h1>
       <p class="rot" data-r style="--d:.1s">Feitos para <span id="rot">escritórios de advocacia</span></p>
       <p class="lead" data-r style="--d:.2s">Escolha um modelo pronto ou peça um sob medida. Adaptamos com o seu nome, suas cores e seus serviços, e publicamos com domínio próprio.</p>
-      <div class="ctas" data-r style="--d:.3s"><a class="btn go" href="#vitrine">Ver a vitrine</a><a class="btn" href="#encomendar">Encomendar sob medida</a></div>
+      <div class="ctas" data-r style="--d:.3s"><a class="btn go" href="#vitrine">Ver a vitrine</a><a class="btn" href="studio.html">Montar o meu no Studio</a></div>
       <div class="facts" data-r style="--d:.4s"><div><b id="n-mod"></b>modelos prontos</div><div><b id="n-cli"></b>site entregue</div><div><b>Zona sul</b>de São Paulo</div></div>
     </div>
     <div class="stage" data-r style="--d:.2s" aria-label="Prévia de um site no notebook e no celular">
       <div class="laptop"><div class="bar"><i></i><i></i><i></i></div><div class="scr" data-src="modelos/company/index.html#p" data-w="1280"></div></div>
       <div class="base"></div>
-      <div class="phone"><div class="scr" data-src="modelos/eletrica.html#p" data-w="390"></div></div>
+      <div class="phone"><div class="scr" data-src="modelos/company/index.html#p" data-w="390"></div></div>
       <span class="tag">Prévias ao vivo dos sites</span>
     </div>
   </div>
@@ -178,7 +178,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <main class="band light" id="vitrine">
   <div class="wrap">
     <div class="top">
-      <div data-r><h2>Vitrine</h2><p style="margin:0">Toque em um site para abrir e navegar. Gostou? Peça o seu com um clique.</p></div>
+      <div data-r><h2>Vitrine</h2><p style="margin:0">Toque em um site para abrir e navegar. Em "Personalizar" você troca nome, textos e cor e vê como fica o seu.</p></div>
     </div>
     <div class="filters" data-r role="group" aria-label="Filtrar">
       <button type="button" id="f-todos" data-f="todos" aria-pressed="true">Todos</button>
@@ -279,6 +279,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
         <div class="acts">
           ${i.link?`<a class="btn sm" href="${esc(i.link)}">Ver ${i.tipo==='cliente'?'site':'modelo'}</a>`:`<a class="btn sm" aria-disabled="true">Em breve</a>`}
           ${i.extra?`<a class="btn sm" href="${esc(i.extra[1])}">${esc(i.extra[0])}</a>`:''}
+          ${i.tipo==='modelo'?`<a class="btn sm" href="studio.html#${esc(i.link.replace(/^modelos\/|\.html$/g,''))}">Personalizar</a>`:''}
           <a class="btn go sm" href="${HH.link(quero(i))}" target="_blank" rel="noopener">Quero este</a>
         </div>
       </div>

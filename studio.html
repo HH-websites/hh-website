@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H&amp;H Studio</title>
+<meta name="claude:search" content="Studio para montar um site a partir de um modelo pronto. O visitante escolhe o modelo, digita o nome do negócio, o título, a frase e o WhatsApp, escolhe a cor e vê o site mudar ao vivo no computador ou no celular, depois envia a montagem pelo WhatsApp. Visual escuro com verde menta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--k:#0b0b0c;--k2:#151517;--k3:#1d1d20;--w:#fff;--mint:#b8f5d0;--mint2:#7fe3a9;--soft:#a1a1aa;--line:#2a2a2e;--ink:#0b0b0c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:22px}h2{font-size:17px;margin-bottom:10px}
+:focus-visible{outline:3px solid var(--mint2);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;padding:12px max(3vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--mint);color:var(--ink);font:700 13px "Space Grotesk",sans-serif}
+.logo small{display:block;color:var(--soft);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid #3f3f46;background:transparent;color:var(--w);cursor:pointer}
+.btn.go{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.btn.go:hover{background:var(--mint2)}
+main{flex:1;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);min-height:0}
+.panel{border-right:1px solid var(--line);overflow:auto;padding:20px max(2vw,16px) 28px;display:grid;gap:22px;align-content:start}
+.step{display:grid;gap:10px}
+.step h2 span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--ink);font-size:13px;margin-right:8px}
+.models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.models button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--k2);color:var(--w);font:600 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0 12px;text-align:left}
+.models button i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--c)}
+.models button[aria-pressed=true]{border-color:var(--mint);background:#16261d}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#d4d4d8}
+input,textarea{font:16px Inter,sans-serif;width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1.5px solid #3f3f46;background:var(--k2);color:var(--w)}
+textarea{min-height:76px;resize:vertical}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw button{width:40px;height:40px;border-radius:50%;border:3px solid var(--k);outline:2px solid var(--line);background:var(--c);cursor:pointer}
+.sw button[aria-pressed=true]{outline-color:var(--mint)}
+.sw input[type=color]{width:52px;min-height:40px;height:40px;padding:2px;border-radius:10px;cursor:pointer}
+.note{font-size:13px;color:var(--soft);margin:0}
+.send{padding-top:12px;display:grid;gap:8px;border-top:1px solid var(--line)}
+.view{display:flex;flex-direction:column;min-height:0;background:radial-gradient(800px 400px at 70% 0%,#13261b,var(--k) 70%)}
+.vbar{display:flex;align-items:center;gap:8px;padding:12px max(2vw,16px);flex-wrap:wrap}
+.vbar .seg{display:flex;background:var(--k2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.vbar .seg button{min-height:38px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--soft);font:600 14px Inter,sans-serif;cursor:pointer}
+.vbar .seg button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+.vbar span{margin-left:auto;font-size:13px;color:var(--soft)}
+.stage{flex:1;display:grid;place-items:center;padding:8px max(2vw,16px) 24px;min-height:420px}
+.dev{background:#1c1c1f;border-radius:14px;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);width:100%;max-width:1100px;transition:max-width .4s}
+.dev.cel{max-width:300px;border-radius:30px;padding:10px}
+.scr{position:relative;overflow:hidden;background:#fff;border-radius:6px;aspect-ratio:16/10}
+.dev.cel .scr{aspect-ratio:9/19;border-radius:22px}
+.scr iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--mint);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.panel{border-right:0;border-bottom:1px solid var(--line);order:2}.view{order:1}.stage{min-height:0}.dev.cel{max-width:240px}}
+@media(prefers-reduced-motion:reduce){.dev,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html#vitrine"><b>H&amp;H</b><span><h1>Studio</h1><small>Monte o seu site e veja na hora</small></span></a>
+  <a class="btn" href="index.html#vitrine">Voltar à vitrine</a>
+</header>
+<main>
+  <section class="panel" aria-label="Personalizar">
+    <div class="step"><h2><span>1</span>Escolha o modelo</h2><div class="models" id="models"></div></div>
+    <div class="step"><h2><span>2</span>Seu negócio</h2>
+      <label for="s-marca">Nome do negócio<input id="s-marca" placeholder=""></label>
+      <label for="s-titulo">Título principal<textarea id="s-titulo"></textarea></label>
+      <label for="s-sub">Frase de apresentação<textarea id="s-sub"></textarea></label>
+      <label for="s-fone">WhatsApp do negócio<input id="s-fone" inputmode="tel" placeholder="(11) 90000-0000"></label>
+    </div>
+    <div class="step"><h2><span>3</span>Cor principal</h2><div class="sw" id="sw"></div><p class="note">Toque numa cor ou escolha qualquer uma no quadrado.</p></div>
+    <div class="step"><h2><span>4</span>Seus dados</h2><label for="s-nome">Seu nome<input id="s-nome" autocomplete="name" placeholder="Ex.: Maria"></label></div>
+    <div class="send">
+      <button class="btn go" type="button" id="enviar">Enviar meu site para a H&amp;H</button>
+      <div style="display:flex;gap:8px"><button class="btn" type="button" id="copiar" style="flex:1">Copiar resumo</button><button class="btn" type="button" id="limpar" style="flex:1">Recomeçar</button></div>
+      <p class="note">O site final é feito por nós, com suas fotos, serviços e endereço.</p>
+    </div>
+  </section>
+  <section class="view" aria-label="Prévia">
+    <div class="vbar"><div class="seg" role="group" aria-label="Aparelho"><button type="button" id="v-pc" aria-pressed="true">Computador</button><button type="button" id="v-cel" aria-pressed="false">Celular</button></div><span>Prévia ao vivo</span></div>
+    <div class="stage"><div class="dev" id="dev"><div class="scr" id="scr"><iframe id="fr" title="Prévia do site"></iframe></div></div></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
+<script>
+{
+  const HH = window.HH;
+  const modelos = [
+    {id:'eletrica', nome:'Elétrica', c:'#ffd400'},
+    {id:'advocacia', nome:'Advocacia', c:'#6d1a2c'},
+    {id:'contabilidade', nome:'Contabilidade', c:'#0a66c2'},
+    {id:'informatica', nome:'Informática', c:'#ff5a1f'},
+    {id:'clinica', nome:'Clínica', c:'#c25b72'},
+    {id:'barbearia', nome:'Barbearia', c:'#b3261e'}
+  ];
+  const cores = ['#ffd400','#ff5a1f','#b3261e','#c25b72','#6d1a2c','#7c3aed','#0a66c2','#0f766e','#16a34a','#111111'];
+  const $ = id => document.getElementById(id);
+  const campos = ['marca','titulo','sub','fone'];
+  const fr = $('fr'), scr = $('scr'), dev = $('dev');
+  let atual = modelos[0], padrao = {}, cor = '', w = 1280;
+
+  $('models').innerHTML = modelos.map(m=>`<button type="button" id="m-${m.id}" style="--c:${m.c}" aria-pressed="false"><i></i>${m.nome}</button>`).join('');
+  const swHtml = () => cores.map(c=>`<button type="button" style="--c:${c}" data-c="${c}" aria-label="Cor ${c}" aria-pressed="${c===cor}"></button>`).join('') + `<input type="color" id="s-cor" aria-label="Escolher outra cor" value="${cor||'#000000'}">`;
+  const drawSw = () => { $('sw').innerHTML = swHtml(); $('sw').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{cor=b.dataset.c;drawSw();enviar();})); $('s-cor').addEventListener('input',e=>{cor=e.target.value;$('sw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));enviar();}); };
+
+  const fit = () => { const k = scr.clientWidth / w; fr.style.width = w+'px'; fr.style.height = (scr.clientHeight/k)+'px'; fr.style.transform = `scale(${k})`; };
+  const roStage = new ResizeObserver(fit); roStage.observe(scr);
+
+  const cfg = () => { const c = {}; campos.forEach(k=>{ c[k] = $('s-'+k).value.trim() || padrao[k] || ''; }); c.cor = cor || padrao.cor; return c; };
+  const enviar = () => { try { fr.contentWindow.postMessage({hh:cfg()}, '*'); } catch(e) {} };
+
+  const escolher = (id, manter) => {
+    atual = modelos.find(m=>m.id===id) || modelos[0];
+    document.querySelectorAll('#models button').forEach(b=>b.setAttribute('aria-pressed', b.id==='m-'+atual.id));
+    padrao = {};
+    if (!manter) cor = '';
+    fr.src = `modelos/${atual.id}.html#p`;
+    try { history.replaceState(null,'','#'+atual.id); } catch(e) {}
+  };
+  addEventListener('message', ev => {
+    const d = ev.data && ev.data.hhDefaults; if (!d || ev.source !== fr.contentWindow) return;
+    padrao = d;
+    campos.forEach(k=>{ $('s-'+k).placeholder = d[k] || ''; });
+    if (!cor) { drawSw(); $('s-cor').value = /^#[0-9a-f]{6}$/i.test(d.cor) ? d.cor : '#000000'; }
+    enviar();
+  });
+  document.querySelectorAll('#models button').forEach(b=>b.addEventListener('click',()=>escolher(b.id.slice(2))));
+  campos.forEach(k=>$('s-'+k).addEventListener('input',enviar));
+  const device = cel => { w = cel ? 390 : 1280; dev.classList.toggle('cel', cel); $('v-pc').setAttribute('aria-pressed', !cel); $('v-cel').setAttribute('aria-pressed', cel); requestAnimationFrame(fit); setTimeout(fit,450); };
+  $('v-pc').addEventListener('click',()=>device(false)); $('v-cel').addEventListener('click',()=>device(true));
+
+  const resumo = () => { const c = cfg(), n = $('s-nome').value.trim();
+    return `Olá! ${n?`Sou ${n}. `:''}Montei meu site no Studio da ${HH.marca}:\n\nModelo: ${atual.nome}\nNome do negócio: ${c.marca}\nTítulo: ${c.titulo}\nFrase: ${c.sub}\nWhatsApp do negócio: ${c.fone}\nCor: ${c.cor}\n\nPodem me passar um orçamento?`; };
+  const toast = t => { const e=$('toast'); e.textContent=t; e.classList.add('on'); setTimeout(()=>e.classList.remove('on'),2200); };
+  $('enviar').addEventListener('click',()=>{ const a=document.createElement('a'); a.href=HH.link(resumo()); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); });
+  $('copiar').addEventListener('click',async()=>{ try { await navigator.clipboard.writeText(resumo()); toast('Resumo copiado'); } catch(e) { toast('Não foi possível copiar'); } });
+  $('limpar').addEventListener('click',()=>{ campos.concat('nome').forEach(k=>$('s-'+k).value=''); cor=''; escolher(atual.id); toast('Modelo restaurado'); });
+
+  const h = location.hash.slice(1);
+  const pc = matchMedia('(max-width: 860px)').matches;
+  escolher(modelos.some(m=>m.id===h) ? h : 'eletrica');
+  if (pc) device(true);
+  drawSw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
