@@ -123,7 +123,27 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
 .float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;width:58px;height:58px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .float svg{width:30px;height:30px}
-@media(prefers-reduced-motion:reduce){.item{transition:none}.item:hover{transform:none}}
+.rot{font:600 clamp(20px,2.2vw,26px) "Space Grotesk",sans-serif;color:var(--soft);margin:-6px 0 18px}
+.rot span{display:inline-block;color:var(--mint);transition:opacity .35s,transform .35s}
+.rot span.out{opacity:0;transform:translateY(-12px)}
+.laptop{animation:bob 7s ease-in-out infinite}
+.phone{animation:bob 6s ease-in-out -2s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.stage::before{content:"";position:absolute;inset:-2px;border-radius:26px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--w) 80%,transparent 90%);z-index:-1;animation:ring 6s linear infinite}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes ring{to{--a:360deg}}
+.stage{isolation:isolate}
+.marq{background:var(--mint);color:var(--ink);overflow:hidden;white-space:nowrap;padding:14px 0;font:700 22px "Space Grotesk",sans-serif}
+.marq div{display:inline-block;animation:run 30s linear infinite}
+.marq span{margin:0 22px}
+.marq b{margin:0 4px;opacity:.4}
+@keyframes run{to{transform:translateX(-50%)}}
+.rv [data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv [data-r].in{opacity:1;transform:none}
+.btn.go{position:relative;overflow:hidden}
+.btn.go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.item{transition:none}.item:hover{transform:none}.laptop,.phone,.stage::before,.marq div,.btn.go::after{animation:none}.rot span{transition:none}}
 </style>
 </head>
 <body>
@@ -140,12 +160,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <header class="band" id="inicio">
   <div class="wrap hero">
     <div>
-      <h1>Sites que colocam seu negócio no Google e no WhatsApp</h1>
-      <p class="lead">Escolha um modelo pronto ou peça um sob medida. Adaptamos com o seu nome, suas cores e seus serviços, e publicamos com domínio próprio.</p>
-      <div class="ctas"><a class="btn go" href="#vitrine">Ver a vitrine</a><a class="btn" href="#encomendar">Encomendar sob medida</a></div>
-      <div class="facts"><div><b id="n-mod"></b>modelos prontos</div><div><b id="n-cli"></b>site entregue</div><div><b>Zona sul</b>de São Paulo</div></div>
+      <h1 data-r>Sites que colocam seu negócio no Google e no WhatsApp</h1>
+      <p class="rot" data-r style="--d:.1s">Feitos para <span id="rot">escritórios de advocacia</span></p>
+      <p class="lead" data-r style="--d:.2s">Escolha um modelo pronto ou peça um sob medida. Adaptamos com o seu nome, suas cores e seus serviços, e publicamos com domínio próprio.</p>
+      <div class="ctas" data-r style="--d:.3s"><a class="btn go" href="#vitrine">Ver a vitrine</a><a class="btn" href="#encomendar">Encomendar sob medida</a></div>
+      <div class="facts" data-r style="--d:.4s"><div><b id="n-mod"></b>modelos prontos</div><div><b id="n-cli"></b>site entregue</div><div><b>Zona sul</b>de São Paulo</div></div>
     </div>
-    <div class="stage" aria-label="Prévia de um site no notebook e no celular">
+    <div class="stage" data-r style="--d:.2s" aria-label="Prévia de um site no notebook e no celular">
       <div class="laptop"><div class="bar"><i></i><i></i><i></i></div><div class="scr" data-src="modelos/company/index.html#p" data-w="1280"></div></div>
       <div class="base"></div>
       <div class="phone"><div class="scr" data-src="modelos/eletrica.html#p" data-w="390"></div></div>
@@ -157,9 +178,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <main class="band light" id="vitrine">
   <div class="wrap">
     <div class="top">
-      <div><h2>Vitrine</h2><p style="margin:0">Toque em um site para abrir e navegar. Gostou? Peça o seu com um clique.</p></div>
+      <div data-r><h2>Vitrine</h2><p style="margin:0">Toque em um site para abrir e navegar. Gostou? Peça o seu com um clique.</p></div>
     </div>
-    <div class="filters" role="group" aria-label="Filtrar">
+    <div class="filters" data-r role="group" aria-label="Filtrar">
       <button type="button" id="f-todos" data-f="todos" aria-pressed="true">Todos</button>
       <button type="button" id="f-cliente" data-f="cliente" aria-pressed="false">Feitos para clientes</button>
       <button type="button" id="f-modelo" data-f="modelo" aria-pressed="false">Modelos prontos</button>
@@ -168,6 +189,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
   </div>
 </main>
 
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
 <section class="band" id="servicos">
   <div class="wrap">
     <h2>O que entra no seu site</h2>
@@ -223,7 +245,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
     <span>© 2026 <span class="js-marca">H&amp;H Services</span> · Criação de sites na zona sul de São Paulo</span>
-    <span>Modelos com empresas e dados fictícios. Sites de clientes com contatos trocados por exemplos.</span>
+    <span>Modelos com empresas e dados fictícios.</span>
   </div>
 </footer>
 
@@ -236,7 +258,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
   // Vitrine: adicione clientes e modelos aqui.
   // tipo: "cliente" ou "modelo". link vazio = ainda não publicado. extra = segundo link (ex.: cartão).
   const itens = [
-    {tipo:'cliente', nome:'Company', seg:'Reformas e acabamentos', entregas:['Landing page','Cartão digital'], desc:'Site de uma página com serviços, etapas da obra e orçamento pelo WhatsApp, mais cartão de visita digital.', link:'modelos/company/index.html', extra:['Ver cartão','modelos/company/cartao/index.html']},
+    {tipo:'cliente', nome:'Company Reformas', seg:'Reformas e acabamentos', entregas:['Landing page','Cartão digital'], desc:'Site com serviços, etapas da obra, galeria de obras do Instagram e orçamento pelo WhatsApp, mais cartão de visita digital.', link:'modelos/company/index.html', extra:['Ver cartão','modelos/company/cartao/index.html']},
     {tipo:'modelo', nome:'Elétrica', seg:'Eletricistas e instaladores', entregas:['Landing page'], desc:'Serviços, emergência 24 horas e orçamento pelo WhatsApp.', link:'modelos/eletrica.html'},
     {tipo:'modelo', nome:'Advocacia', seg:'Escritórios de advocacia', entregas:['Site institucional'], desc:'Áreas de atuação, equipe e agendamento de consulta.', link:'modelos/advocacia.html'},
     {tipo:'modelo', nome:'Contabilidade', seg:'Escritórios contábeis', entregas:['Site institucional'], desc:'Serviços para MEI e empresas, planos e pedido de orçamento.', link:'modelos/contabilidade.html'},
@@ -248,7 +270,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
   const quero = i => i.tipo==='cliente'
     ? `Olá! Vi o site da ${i.nome} na vitrine da ${HH.marca} e quero um parecido para o meu negócio.`
     : `Olá! Vi o modelo ${i.nome} na vitrine da ${HH.marca} e quero um site assim para o meu negócio.`;
-  const card = i => `<article class="item" data-t="${i.tipo}">
+  const card = (i,n) => `<article class="item" data-r style="--d:${(n%3)*.08}s" data-t="${i.tipo}">
       ${i.link?`<a class="pic" href="${esc(i.link)}" aria-label="Abrir ${esc(i.nome)}"><div class="scr" data-src="${esc(i.link)}#p" data-w="1280"></div></a>`:`<div class="pic"><div class="soon">Em breve</div></div>`}
       <div class="body">
         <div class="kind">${i.tipo==='cliente'?'<span class="cli">Cliente</span>':'<span>Modelo pronto</span>'}${i.entregas.map(e=>`<span>${esc(e)}</span>`).join('')}</div>
@@ -261,7 +283,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
         </div>
       </div>
     </article>`;
-  const custom = `<article class="item custom" data-t="modelo"><div class="body">
+  const custom = `<article class="item custom" data-r data-t="modelo"><div class="body">
       <h3>Não achou o seu segmento?</h3>
       <p>Criamos do zero para oficinas, escolas, lojas e qualquer serviço.</p>
       <div class="acts"><a class="btn dk sm" href="#encomendar">Encomendar sob medida</a></div>
@@ -275,6 +297,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
     const f=b.dataset.f;
     shelf.querySelectorAll('.item').forEach(el=>{el.hidden = f!=='todos' && el.dataset.t!==f && !el.classList.contains('custom')});
   }));
+
+  // Animações
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const segs = ['escritórios de advocacia','contabilidades','eletricistas','assistências técnicas','clínicas','barbearias','reformas e obras'];
+  document.getElementById('marq').innerHTML = [...segs,...segs].map(x=>`<span>${x}</span><b>/</b>`).join('');
+  if (!calm) {
+    const rot = document.getElementById('rot'); let k = 0;
+    setInterval(()=>{ rot.classList.add('out'); setTimeout(()=>{ k=(k+1)%segs.length; rot.textContent=segs[k]; rot.classList.remove('out'); },350); },2600);
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('rv');
+      const ioR = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); ioR.unobserve(e.target); } }),{threshold:.1});
+      document.querySelectorAll('[data-r]').forEach(el=>ioR.observe(el));
+    }
+    document.querySelectorAll('.facts b[id]').forEach(b=>{ const to=+b.textContent; let n=0; b.textContent='0'; const t=setInterval(()=>{ b.textContent=++n; if(n>=to) clearInterval(t); },180); });
+  }
 
   // Prévias ao vivo: cada .scr recebe um iframe do site, reduzido para caber
   const fit = s => { const f=s.firstElementChild; if(!f) return; const w=+s.dataset.w, k=s.clientWidth/w; f.style.width=w+'px'; f.style.height=(s.clientHeight/k)+'px'; f.style.transform=`scale(${k})`; };

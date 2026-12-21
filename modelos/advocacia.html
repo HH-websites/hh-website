@@ -4,101 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo Advocacia</title>
-<meta name="claude:search" content="Modelo de demonstração de site para advocacia, com empresa fictícia. Mostra serviços, diferenciais, perguntas frequentes e contato por WhatsApp, com uma faixa no topo para voltar à vitrine ou pedir este modelo.">
+<meta name="claude:search" content="Modelo de site para escritório de advocacia com empresa fictícia. Visual editorial em branco, vinho e grafite com títulos em serifa, áreas de atuação em abas, citação, equipe, etapas do atendimento e agendamento de consulta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#140d0f);--ink:light-dark(#1b1416,#f3ece6);--soft:light-dark(#5a4f52,#c4b6b0);--panel:light-dark(#f1e9dc,#22171a);--main:#5a1626;--acc:#d9c7a7;--accink:#1b1416}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--wine:#6d1a2c;--wine2:#8e2a40;--ch:#26221f;--soft:#5f5753;--line:#e6dfdb;--bg:#ffffff;--tint:#f7f2f0}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ch);font:18px/1.7 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:"Libre Caslon Text",Georgia,system-ui,serif;font-weight:700;line-height:1.08;margin:0 0 .5em}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.25}
-p{margin:0 0 1em;max-width:62ch}
-.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(40px,5.6vw,68px)}h2{font-size:clamp(32px,4vw,48px)}h3{font-size:24px}
+p{margin:0 0 1em;max-width:60ch}
+.band{padding:clamp(48px,7vw,110px) max(6vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-.demo{position:sticky;top:0;z-index:9;background:#141414;color:#efece7;font:500 14px/1.3 system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px max(5vw,16px)}
-.demo span{margin-right:auto}
-.demo a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #efece7;text-decoration:none;font-weight:700}
-.demo a.q{background:#1f9d55;border-color:#1f9d55;color:#fff}
-header.nav{display:flex;align-items:center;gap:16px;padding:16px max(5vw,16px);border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-.brand{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;font-size:21px;margin-right:auto;text-decoration:none}
-.nav nav{display:flex;gap:20px}.nav nav a{text-decoration:none}
-@media(max-width:760px){.nav nav{display:none}}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--acc);color:var(--accink);border:2px solid var(--acc)}
-.btn.alt{background:transparent;color:inherit;border-color:currentColor}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.hero{background:var(--main);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{color:color-mix(in srgb,#fff 82%,var(--main));font-size:clamp(17px,1.5vw,19px)}
-.hero ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.hero li{border:1.5px solid color-mix(in srgb,#fff 40%,transparent);border-radius:999px;padding:4px 12px;font-size:14px}
-.hero svg{width:100%;height:auto;display:block}
-.btn svg{width:20px!important;height:20px;flex:none}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:24px}
-.s{background:var(--panel);border-radius:14px;padding:22px}
-.s h3::before{content:"";display:block;width:28px;height:28px;border-radius:8px;background:var(--main);margin-bottom:14px}
-.s p,.x p{margin:0;color:var(--soft);font-size:16px}
-.x{border-top:3px solid var(--main);padding-top:16px}
-details{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:14px 0}
-summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
-details p{margin:8px 0 0;color:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:10px}}
-.contact{background:var(--main);color:#fff}
-.contact .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.contact p{margin:0;color:color-mix(in srgb,#fff 82%,var(--main))}
-footer{font-size:14px;color:var(--soft);padding:22px max(5vw,16px)}
-.sample{font-size:14px;color:var(--soft);margin-top:14px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px max(6vw,16px);border-bottom:1px solid var(--line)}
+header nav{display:flex;gap:26px;font-size:16px}header nav a{text-decoration:none;color:var(--soft)}
+header nav:last-child{justify-content:flex-end}
+.mono{display:flex;flex-direction:column;align-items:center;text-decoration:none;font-family:"Playfair Display",serif}
+.mono b{width:48px;height:48px;border:1.5px solid var(--wine);border-radius:50%;display:grid;place-items:center;color:var(--wine);font-size:20px}
+.mono span{font-size:14px;letter-spacing:.08em;margin-top:4px}
+@media(max-width:760px){header{grid-template-columns:1fr}header nav{display:none}}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:var(--wine);color:#fff;text-decoration:none;font-weight:600;border:1.5px solid var(--wine);transition:background .25s}
+.btn:hover{background:var(--wine2)}
+.btn.line{background:transparent;color:var(--wine)}
+:focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,80px);align-items:center}
+.hero em{font-style:italic;color:var(--wine);position:relative;white-space:nowrap}
+.hero em::after{content:"";position:absolute;left:0;bottom:.02em;height:3px;width:100%;background:var(--wine);transform-origin:left;transform:scaleX(0);animation:draw 1.2s .6s forwards cubic-bezier(.6,0,.2,1)}
+@keyframes draw{to{transform:scaleX(1)}}
+.hero p{color:var(--soft);font-size:20px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.arch{aspect-ratio:3/4;border-radius:999px 999px 0 0;background:var(--wine);position:relative;overflow:hidden}
+.arch svg{position:absolute;inset:0;width:100%;height:100%}
+.arch .sc{transform-origin:200px 150px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.arch{max-width:320px}}
+.areas{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:50px;margin-top:30px}
+.tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;padding:18px 4px;border-bottom:1px solid var(--line);font:600 22px "Playfair Display",serif;display:flex;justify-content:space-between;color:var(--soft);transition:color .2s,padding .3s;min-height:44px}
+.tabs button::after{content:"→";opacity:0;transition:opacity .2s}
+.tabs button[aria-selected=true]{color:var(--wine);padding-left:14px}
+.tabs button[aria-selected=true]::after{opacity:1}
+.tabs button:focus-visible{outline:2px solid var(--wine)}
+.panel{background:var(--tint);padding:clamp(24px,4vw,48px);border-left:4px solid var(--wine);animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateX(16px)}}
+.panel ul{padding-left:20px;margin:0 0 1em;color:var(--soft)}
+@media(max-width:820px){.areas{grid-template-columns:minmax(0,1fr);gap:20px}}
+.quote{background:var(--ch);color:#f4efec;text-align:center}
+.quote blockquote{margin:0 auto;max-width:900px;font:italic 600 clamp(26px,3.4vw,40px)/1.3 "Playfair Display",serif}
+.quote cite{display:block;margin-top:18px;font:16px "Source Sans 3",sans-serif;color:#bfb4ae;font-style:normal}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px;margin-top:30px}
+.pf{display:flex;gap:20px;align-items:flex-start}
+.pf .ph{flex:none;width:96px;height:120px;border-radius:60px 60px 6px 6px;background:var(--tint);display:grid;place-items:center;font:700 32px "Playfair Display",serif;color:var(--wine);border:1.5px solid var(--line)}
+.pf p{color:var(--soft);font-size:16px;margin:0}
+.pf small{display:block;color:var(--wine);font-weight:600;margin-bottom:6px}
+.tl{position:relative;margin-top:30px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl div{position:relative;padding-bottom:28px}
+.tl div::before{content:"";position:absolute;left:-32px;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--wine)}
+.tl p{color:var(--soft);margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:20px}}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:600 20px "Playfair Display",serif;min-height:32px}
+details p{color:var(--soft);margin:10px 0 0}
+.contact{background:var(--wine);color:#fff}
+.contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.contact p{color:#f0d9de;margin:0}
+.contact .btn{background:#fff;color:var(--wine);border-color:#fff}
+footer{padding:26px max(6vw,16px);font-size:15px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.hero em::after{animation:none;transform:none}.arch .sc,.panel{animation:none}}
 </style>
 </head>
-<body>
-<div class="demo"><span>Modelo de demonstração da <b class="js-marca">H&amp;H Services</b>. Empresa e dados fictícios.</span><a href="../index.html#vitrine">Voltar à vitrine</a><a class="q" id="quero" href="../index.html#encomendar">Quero este modelo</a></div>
-<header class="nav"><a class="brand" href="#">Moreira &amp; Campos Advocacia</a><nav><a href="#servicos">Áreas de atuação</a><a href="#mais">Equipe</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav></header>
+<body data-modelo="Advocacia">
+<header>
+  <nav><a href="#areas">Áreas</a><a href="#equipe">Equipe</a></nav>
+  <a class="mono" href="#"><b>M&amp;C</b><span>Moreira &amp; Campos</span></a>
+  <nav><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a></nav>
+</header>
 <section class="band hero">
   <div class="wrap">
     <div>
-      <h1>Orientação jurídica clara, do primeiro contato à solução</h1>
-      <p>Atendimento em direito trabalhista, família, consumidor e previdenciário, com conversa direta e acompanhamento do seu caso.</p>
-      <div class="ctas"><a class="btn" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-3.5-.9-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.3 1.6Z"/></svg>Agendar consulta</a><a class="btn alt" href="#servicos">Ver áreas de atuação</a></div>
-      <ul><li>Consulta presencial ou online</li><li>Atendimento em português claro</li><li>Retorno em até 1 dia útil</li></ul>
+      <h1 data-r>Seu direito explicado com <em>clareza</em></h1>
+      <p data-r style="--d:.15s">Advocacia trabalhista, de família, do consumidor e previdenciária. Você entende cada passo do seu caso, do primeiro contato até a solução.</p>
+      <div class="ctas" data-r style="--d:.3s"><a class="btn" href="#contato">Agendar consulta</a><a class="btn line" href="#areas">Áreas de atuação</a></div>
     </div>
-    <svg viewBox="0 0 480 380" role="img" aria-label="Ilustração de uma balança da justiça sobre livros">
-<rect width="480" height="380" rx="20" fill="#5a1626"/>
-<circle cx="240" cy="150" r="150" fill="#fff" opacity=".05"/>
-<rect x="234" y="70" width="12" height="220" fill="#d9c7a7"/>
-<circle cx="240" cy="64" r="14" fill="#d9c7a7"/>
-<rect x="110" y="96" width="260" height="10" rx="5" fill="#d9c7a7"/>
-<path d="M130 106l-40 100M130 106l40 100M350 106l-40 90M350 106l40 90" stroke="#d9c7a7" stroke-width="3"/>
-<path d="M80 206h100a50 26 0 0 1-100 0Z" fill="#d9c7a7"/><path d="M300 196h100a50 26 0 0 1-100 0Z" fill="#d9c7a7"/>
-<path d="M200 290h80l20 20H180Z" fill="#d9c7a7"/>
-<rect x="70" y="310" width="340" height="24" rx="3" fill="#2c0b13"/><rect x="90" y="286" width="300" height="24" rx="3" fill="#f1e9dc"/><rect x="90" y="286" width="12" height="24" fill="#d9c7a7"/>
-<rect x="60" y="334" width="360" height="22" rx="3" fill="#8b2c3f"/>
-</svg>
+    <div class="arch" data-r style="--d:.2s">
+      <svg viewBox="0 0 400 530" aria-hidden="true">
+        <g fill="none" stroke="#e9d7c8" stroke-width="3">
+          <g class="sc"><path d="M200 120v250M90 150h220"/><path d="M110 150l-40 100M110 150l40 100M290 150l-40 100M290 150l40 100"/><path d="M60 250h100a50 24 0 0 1-100 0ZM240 250h100a50 24 0 0 1-100 0Z" fill="#e9d7c8"/></g>
+          <circle cx="200" cy="112" r="12" fill="#e9d7c8"/>
+        </g>
+        <path d="M150 370h100l26 30H124Z" fill="#e9d7c8"/>
+        <g fill="#541322"><rect x="60" y="420" width="280" height="30"/><rect x="80" y="450" width="240" height="30" fill="#e9d7c8"/><rect x="50" y="480" width="300" height="50"/></g>
+      </svg>
+    </div>
   </div>
 </section>
-<section class="band" id="servicos"><div class="wrap"><h2>Áreas de atuação</h2><div class="grid"><div class="s"><h3>Trabalhista</h3><p>Rescisão, horas extras, verbas não pagas e acordos.</p></div><div class="s"><h3>Família</h3><p>Divórcio, pensão alimentícia, guarda e inventário.</p></div><div class="s"><h3>Consumidor</h3><p>Cobranças indevidas, negativação, produtos e serviços com defeito.</p></div><div class="s"><h3>Previdenciário</h3><p>Aposentadoria, auxílio-doença, BPC e revisão de benefícios.</p></div><div class="s"><h3>Contratos</h3><p>Elaboração e revisão de contratos de aluguel, compra e prestação de serviço.</p></div><div class="s"><h3>Empresas</h3><p>Assessoria para pequenos negócios e cobrança de clientes.</p></div></div></div></section>
-<section class="band" id="mais" style="background:var(--panel)"><div class="wrap"><h2>Equipe</h2><div class="grid"><div class="x"><h3>Dra. Ana Moreira</h3><p>Advogada, atua em direito de família e consumidor.</p></div><div class="x"><h3>Dr. Paulo Campos</h3><p>Advogado, atua em direito trabalhista e previdenciário.</p></div><div class="x"><h3>Atendimento</h3><p>Recebe seus documentos e mantém você informado sobre cada etapa.</p></div></div></div></section>
-<section class="band" id="duvidas"><div class="wrap two"><div><h2>Dúvidas frequentes</h2></div><div><details><summary>A primeira conversa é paga?</summary><p>Informamos o valor da consulta já no primeiro contato pelo WhatsApp.</p></details><details><summary>Preciso ir ao escritório?</summary><p>Não. A consulta pode ser por chamada de vídeo, e os documentos podem ser enviados por foto.</p></details><details><summary>Quanto tempo demora um processo?</summary><p>Depende do tipo de caso. Na consulta explicamos as etapas e os prazos esperados.</p></details></div></div></section>
-<section class="band contact" id="contato"><div class="wrap">
-  <div><h2>Fale com a gente</h2><p>WhatsApp (11) 95555-0000 · Rua Exemplo, 100, Vila Santa Catarina, São Paulo</p></div>
-  <a class="btn" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-3.5-.9-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.3 1.6Z"/></svg>Agendar consulta</a>
-</div></section>
-<footer>© 2026 Moreira &amp; Campos Advocacia · Site de exemplo, telefone e endereço fictícios.</footer>
+<section class="band" id="areas" style="background:var(--tint)">
+  <div class="wrap">
+    <h2 data-r>Áreas de atuação</h2>
+    <div class="areas">
+      <div class="tabs" role="tablist" id="tabs" data-r></div>
+      <div id="panel" role="tabpanel" data-r style="--d:.15s"></div>
+    </div>
+  </div>
+</section>
+<section class="band quote"><blockquote data-r>“Ninguém deveria sair de uma consulta sem entender o que vai acontecer com o seu caso.”<cite>Princípio do nosso atendimento</cite></blockquote></section>
+<section class="band" id="equipe">
+  <div class="wrap">
+    <h2 data-r>Equipe</h2>
+    <div class="team">
+      <div class="pf" data-r><div class="ph">AM</div><div><h3>Dra. Ana Moreira</h3><small>Família e consumidor</small><p>Atua em divórcio, pensão, guarda e causas contra cobranças indevidas.</p></div></div>
+      <div class="pf" data-r style="--d:.12s"><div class="ph">PC</div><div><h3>Dr. Paulo Campos</h3><small>Trabalhista e previdenciário</small><p>Atua em rescisões, horas extras, aposentadoria e benefícios do INSS.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="atendimento" style="background:var(--tint)">
+  <div class="wrap two">
+    <div>
+      <h2 data-r>Como é o atendimento</h2>
+      <div class="tl">
+        <div data-r><h3>Primeiro contato</h3><p>Você conta o caso pelo WhatsApp e agendamos a consulta.</p></div>
+        <div data-r style="--d:.1s"><h3>Consulta</h3><p>Presencial ou por vídeo. Explicamos seus direitos e os caminhos possíveis.</p></div>
+        <div data-r style="--d:.2s"><h3>Proposta</h3><p>Você recebe por escrito o que será feito, o prazo esperado e os honorários.</p></div>
+        <div data-r style="--d:.3s"><h3>Acompanhamento</h3><p>Avisamos cada movimentação do processo, sem você precisar perguntar.</p></div>
+      </div>
+    </div>
+    <div>
+      <h2 data-r>Perguntas frequentes</h2>
+      <details><summary>A primeira conversa é paga?</summary><p>Informamos o valor da consulta já no primeiro contato pelo WhatsApp.</p></details>
+      <details><summary>Preciso ir ao escritório?</summary><p>Não. A consulta pode ser por vídeo, e os documentos podem ser enviados por foto.</p></details>
+      <details><summary>Quanto tempo demora um processo?</summary><p>Depende do tipo de caso. Na consulta explicamos as etapas e os prazos esperados.</p></details>
+    </div>
+  </div>
+</section>
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div data-r><h2>Agende sua consulta</h2><p>WhatsApp (11) 95555-0000 · Av. Exemplo, 200, sala 12, Jabaquara</p></div>
+    <a class="btn" href="#contato" data-r style="--d:.15s">Falar com o escritório</a>
+  </div>
+</section>
+<footer>© 2026 Moreira &amp; Campos Advocacia · Site de exemplo, nomes, telefone e endereço fictícios.</footer>
 <script src="../config.js"></script>
 <script>
 {
-  const HH = window.HH;
-  if (location.hash === '#p') document.querySelector('.demo')?.remove();
-  document.querySelectorAll('.js-marca').forEach(e=>e.textContent=HH.marca);
-  const q = document.getElementById('quero');
-  q.href = HH.link('Olá! Vi o modelo Advocacia no portfólio da ' + HH.marca + ' e quero um site assim para o meu negócio.');
-  q.target = '_blank'; q.rel = 'noopener';
+  const areas = [
+    ['Trabalhista','Para quem foi demitido, não recebeu o que devia ou trabalha em condições irregulares.',['Rescisão e verbas não pagas','Horas extras e adicional noturno','Acordos trabalhistas']],
+    ['Família','Questões delicadas tratadas com cuidado e discrição.',['Divórcio consensual e litigioso','Pensão alimentícia','Guarda e convivência','Inventário']],
+    ['Consumidor','Quando uma empresa não cumpre o que prometeu.',['Cobranças indevidas','Nome negativado sem motivo','Produtos e serviços com defeito']],
+    ['Previdenciário','Para garantir o benefício que você tem direito.',['Aposentadoria','Auxílio-doença','BPC/LOAS','Revisão de benefícios']]
+  ];
+  const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+  tabs.innerHTML = areas.map((a,i)=>`<button role="tab" id="t${i}" aria-selected="${i===0}">${a[0]}</button>`).join('');
+  const show = i => { const a=areas[i]; panel.innerHTML=`<div class="panel"><h3>${a[0]}</h3><p>${a[1]}</p><ul>${a[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn line" href="#contato">Falar sobre ${a[0].toLowerCase()}</a></div>`; tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i)); };
+  tabs.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+  show(0);
 }
 </script>
+<script src="demo.js"></script>
 </body>
 </html>

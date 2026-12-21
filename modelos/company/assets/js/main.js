@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var WHATSAPP = "5511955550000";
+  var WHATSAPP = "5511988043085";
 
   document.getElementById("ano").textContent = new Date().getFullYear();
 

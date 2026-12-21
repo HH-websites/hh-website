@@ -14,6 +14,10 @@ No fim do `index.html`, edite a lista `itens`. Cada item tem `tipo` (`cliente` o
 
 ## Sites de clientes
 
-`modelos/company/` é uma cópia do site da Company (repositório próprio `company-reformas`) para exibir na vitrine, com nome do responsável, telefones, e-mail e posts do Instagram trocados por dados de exemplo. Ao atualizar o site original, copie de novo e repita essa troca.
+`modelos/company/` é uma cópia do site da Company (repositório próprio `company-reformas`) para exibir na vitrine, sem o nome do responsável (pedido do Helber). Telefones, e-mail e Instagram são os reais. Ao atualizar o site original, copie de novo e tire o nome outra vez.
 
 As prévias da vitrine abrem cada página com `#p`, que esconde a faixa de demonstração.
+
+## Modelos
+
+Cada modelo tem visual próprio e usa `modelos/demo.js` para a faixa de demonstração e as animações de entrada (elementos com `data-r`).

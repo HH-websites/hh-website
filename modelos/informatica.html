@@ -4,100 +4,152 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modelo Informática</title>
-<meta name="claude:search" content="Modelo de demonstração de site para informática, com empresa fictícia. Mostra serviços, diferenciais, perguntas frequentes e contato por WhatsApp, com uma faixa no topo para voltar à vitrine ou pedir este modelo.">
+<meta name="claude:search" content="Modelo de site para assistência técnica de informática com empresa fictícia. Visual técnico em branco, grafite e laranja sobre fundo quadriculado, com seletor de aparelho e defeito, acompanhamento de reparo animado, serviços e suporte para empresas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0b1018);--ink:light-dark(#0f1720,#e6edf7);--soft:light-dark(#475467,#a3b1c6);--panel:light-dark(#e8eefc,#151d2b);--main:#1d4ed8;--acc:#a5f3fc;--accink:#0f1720}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--o:#ff5a1f;--k:#16181d;--soft:#5b616e;--line:#e3e5ea;--bg:#fafafa}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--k);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:"Space Grotesk",Georgia,system-ui,serif;font-weight:700;line-height:1.08;margin:0 0 .5em}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.25}
-p{margin:0 0 1em;max-width:62ch}
-.band{padding-block:clamp(36px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.4vw,64px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em;max-width:60ch}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:14px}
+.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-.demo{position:sticky;top:0;z-index:9;background:#141414;color:#efece7;font:500 14px/1.3 system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px max(5vw,16px)}
-.demo span{margin-right:auto}
-.demo a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #efece7;text-decoration:none;font-weight:700}
-.demo a.q{background:#1f9d55;border-color:#1f9d55;color:#fff}
-header.nav{display:flex;align-items:center;gap:16px;padding:16px max(5vw,16px);border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-.brand{font-family:"Space Grotesk",Georgia,serif;font-weight:700;font-size:21px;margin-right:auto;text-decoration:none}
-.nav nav{display:flex;gap:20px}.nav nav a{text-decoration:none}
-@media(max-width:760px){.nav nav{display:none}}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--acc);color:var(--accink);border:2px solid var(--acc)}
-.btn.alt{background:transparent;color:inherit;border-color:currentColor}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.hero{background:var(--main);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{color:color-mix(in srgb,#fff 82%,var(--main));font-size:clamp(17px,1.5vw,19px)}
-.hero ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.hero li{border:1.5px solid color-mix(in srgb,#fff 40%,transparent);border-radius:999px;padding:4px 12px;font-size:14px}
-.hero svg{width:100%;height:auto;display:block}
-.btn svg{width:20px!important;height:20px;flex:none}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:24px}
-.s{background:var(--panel);border-radius:14px;padding:22px}
-.s h3::before{content:"";display:block;width:28px;height:28px;border-radius:8px;background:var(--main);margin-bottom:14px}
-.s p,.x p{margin:0;color:var(--soft);font-size:16px}
-.x{border-top:3px solid var(--main);padding-top:16px}
-details{border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:14px 0}
-summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
-details p{margin:8px 0 0;color:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:10px}}
-.contact{background:var(--main);color:#fff}
-.contact .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.contact p{margin:0;color:color-mix(in srgb,#fff 82%,var(--main))}
-footer{font-size:14px;color:var(--soft);padding:22px max(5vw,16px)}
-.sample{font-size:14px;color:var(--soft);margin-top:14px}
+.gridbg{background-color:#fff;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;animation:pan 30s linear infinite}
+@keyframes pan{to{background-position:32px 32px}}
+header{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);background:var(--k);color:#fff}
+.brand{font:800 21px Sora,sans-serif;text-decoration:none;margin-right:auto}
+.brand b{color:var(--o)}
+header nav{display:flex;gap:22px;color:#c9ccd3}header nav a{text-decoration:none}
+@media(max-width:760px){header nav{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:8px;background:var(--o);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--o);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.k{background:var(--k);border-color:var(--k)}
+.btn.out{background:transparent;color:var(--k);border-color:var(--k)}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px;align-items:center}
+.hero h1 span{color:var(--o)}
+.hero p{color:var(--soft);font-size:19px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.tool{background:#fff;border:2px solid var(--k);border-radius:14px;box-shadow:10px 10px 0 var(--k);overflow:hidden}
+.tool .top{background:var(--k);color:#fff;padding:10px 16px;display:flex;justify-content:space-between}
+.tool .in{padding:20px}
+.devs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.devs button{min-height:72px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font:600 14px "IBM Plex Sans",sans-serif;color:var(--k);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all .15s}
+.devs svg{width:26px;height:26px}
+.devs button[aria-pressed=true]{border-color:var(--o);background:#fff3ee}
+.probs{display:flex;flex-wrap:wrap;gap:8px}
+.probs span{border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;animation:pop .35s both;animation-delay:var(--d)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.est{margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.est b{color:var(--o)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;position:relative}
+.track::before{content:"";position:absolute;top:21px;left:12%;right:12%;height:4px;background:var(--line)}
+.track .fill{position:absolute;top:21px;left:12%;height:4px;background:var(--o);width:0;transition:width 2.4s cubic-bezier(.4,0,.2,1)}
+.track.go .fill{width:76%}
+.st{text-align:center;position:relative;padding:0 6px}
+.st i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;background:#fff;border:3px solid var(--line);font-style:normal;font-weight:700;transition:all .3s;transition-delay:var(--d)}
+.track.go .st i{border-color:var(--o);background:var(--o);color:#fff}
+.st p{font-size:14px;color:var(--soft);margin:0 auto}
+@media(max-width:600px){.track{grid-template-columns:minmax(0,1fr);gap:16px}.track::before,.track .fill{display:none}.st{display:flex;gap:12px;text-align:left;align-items:center}.st i{margin:0;flex:none}}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:26px}
+.svc div{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:22px;position:relative;overflow:hidden}
+.svc div::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--o);transition:width .3s}
+.svc div:hover::after{width:100%}
+.svc p{color:var(--soft);font-size:15px;margin:0}
+.biz{background:var(--k);color:#fff}
+.biz .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.biz p{color:#c9ccd3}
+.biz ul{list-style:none;margin:0;padding:0}
+.biz li{padding:14px 0;border-bottom:1px solid #2c3038;display:flex;gap:12px}
+.biz li::before{content:"›";color:var(--o);font-weight:700}
+@media(max-width:820px){.biz .wrap{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1.5px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;min-height:32px}
+details p{color:var(--soft);margin:8px 0 0}
+.end{background:var(--o);color:#fff}
+.end .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+.end p{margin:0;color:#ffe6dc}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.gridbg,.probs span{animation:none}.track .fill,.st i{transition:none}}
 </style>
 </head>
-<body>
-<div class="demo"><span>Modelo de demonstração da <b class="js-marca">H&amp;H Services</b>. Empresa e dados fictícios.</span><a href="../index.html#vitrine">Voltar à vitrine</a><a class="q" id="quero" href="../index.html#encomendar">Quero este modelo</a></div>
-<header class="nav"><a class="brand" href="#">Byte Fix Informática</a><nav><a href="#servicos">Serviços</a><a href="#mais">Como atendemos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav></header>
-<section class="band hero">
+<body data-modelo="Informática">
+<header><a class="brand" href="#">Byte<b>Fix</b></a><nav><a href="#diagnostico">Diagnóstico</a><a href="#servicos">Serviços</a><a href="#empresas">Empresas</a></nav><a class="btn" href="#contato">WhatsApp</a></header>
+<section class="band hero gridbg">
   <div class="wrap">
     <div>
-      <h1>Computador e celular de volta funcionando, sem enrolação</h1>
-      <p>Assistência técnica de notebooks, PCs e celulares, redes para escritórios e suporte para pequenas empresas. Diagnóstico rápido e orçamento antes de qualquer serviço.</p>
-      <div class="ctas"><a class="btn" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-3.5-.9-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.3 1.6Z"/></svg>Pedir diagnóstico</a><a class="btn alt" href="#servicos">Ver serviços</a></div>
-      <ul><li>Diagnóstico no mesmo dia</li><li>Atendimento no local ou na loja</li><li>Garantia em todos os serviços</li></ul>
+      <p class="mono" data-r>// assistência técnica · zona sul</p>
+      <h1 data-r style="--d:.1s">Travou, quebrou ou não liga? <span>A gente conserta.</span></h1>
+      <p data-r style="--d:.2s">Notebooks, PCs, celulares e redes. Diagnóstico no mesmo dia e orçamento aprovado por você antes de qualquer serviço.</p>
+      <div class="ctas" data-r style="--d:.3s"><a class="btn" href="#contato">Pedir diagnóstico</a><a class="btn out" href="#servicos">Ver serviços</a></div>
     </div>
-    <svg viewBox="0 0 480 380" role="img" aria-label="Ilustração de um notebook aberto com uma chave de fenda e um celular">
-<rect width="480" height="380" rx="20" fill="#1d4ed8"/>
-<circle cx="400" cy="70" r="90" fill="#a5f3fc" opacity=".15"/>
-<rect x="80" y="70" width="280" height="180" rx="12" fill="#0f1720"/><rect x="92" y="82" width="256" height="156" rx="4" fill="#e8eefc"/>
-<rect x="104" y="96" width="120" height="12" rx="6" fill="#1d4ed8"/><rect x="104" y="118" width="200" height="8" rx="4" fill="#94a3b8"/><rect x="104" y="134" width="170" height="8" rx="4" fill="#94a3b8"/>
-<rect x="104" y="160" width="232" height="14" rx="7" fill="#cbd5e1"/><rect x="104" y="160" width="160" height="14" rx="7" fill="#22c55e"/>
-<text x="104" y="204" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="14" fill="#0f1720">Diagnóstico concluído</text>
-<path d="M50 250h340l20 28H30Z" fill="#cbd5e1"/><rect x="180" y="258" width="80" height="8" rx="4" fill="#94a3b8"/>
-<rect x="360" y="170" width="80" height="150" rx="14" fill="#0f1720"/><rect x="366" y="180" width="68" height="126" rx="8" fill="#a5f3fc"/>
-<path d="M40 330l110-60" stroke="#a5f3fc" stroke-width="12" stroke-linecap="round"/><path d="M150 270l30-16" stroke="#0f1720" stroke-width="6" stroke-linecap="round"/>
-</svg>
+    <div class="tool" id="diagnostico" data-r style="--d:.2s">
+      <div class="top"><span class="mono">diagnóstico rápido</span><span class="mono">● online</span></div>
+      <div class="in">
+        <p style="margin:0 0 10px;font-weight:600">Qual aparelho?</p>
+        <div class="devs" id="devs"></div>
+        <p style="margin:0 0 10px;font-weight:600">Defeitos que mais resolvemos</p>
+        <div class="probs" id="probs"></div>
+        <div class="est"><span>Prazo comum: <b id="prazo"></b></span><a class="btn k" href="#contato" style="min-height:44px">Enviar o problema</a></div>
+      </div>
+    </div>
   </div>
 </section>
-<section class="band" id="servicos"><div class="wrap"><h2>Serviços</h2><div class="grid"><div class="s"><h3>Notebooks e PCs</h3><p>Formatação, troca de SSD e memória, limpeza e troca de tela.</p></div><div class="s"><h3>Celulares</h3><p>Troca de tela, bateria e conector de carga.</p></div><div class="s"><h3>Redes e Wi-Fi</h3><p>Instalação e ajuste de roteadores, cabeamento e sinal em todo o ambiente.</p></div><div class="s"><h3>Suporte para empresas</h3><p>Manutenção mensal dos computadores e atendimento remoto.</p></div><div class="s"><h3>Backup e dados</h3><p>Recuperação de arquivos e cópia de segurança automática.</p></div><div class="s"><h3>Montagem de PC</h3><p>Computadores para trabalho e jogos, com peças escolhidas para o seu uso.</p></div></div></div></section>
-<section class="band" id="mais" style="background:var(--panel)"><div class="wrap"><h2>Como atendemos</h2><div class="grid"><div class="x"><h3>1. Diagnóstico</h3><p>Você traz o aparelho ou vamos até você. Descobrimos o defeito.</p></div><div class="x"><h3>2. Orçamento</h3><p>Você aprova o valor pelo WhatsApp antes de começarmos.</p></div><div class="x"><h3>3. Entrega</h3><p>Aparelho testado, com garantia e nota fiscal.</p></div></div></div></section>
-<section class="band" id="duvidas"><div class="wrap two"><div><h2>Dúvidas frequentes</h2></div><div><details><summary>Quanto custa o diagnóstico?</summary><p>Informamos o valor no primeiro contato pelo WhatsApp.</p></details><details><summary>Vocês buscam o aparelho?</summary><p>Sim, na região, com horário combinado.</p></details><details><summary>Atendem empresas?</summary><p>Sim, com visitas avulsas ou contrato mensal de suporte.</p></details></div></div></section>
-<section class="band contact" id="contato"><div class="wrap">
-  <div><h2>Fale com a gente</h2><p>WhatsApp (11) 95555-0000 · Rua Exemplo, 100, Vila Santa Catarina, São Paulo</p></div>
-  <a class="btn" href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-3.5-.9-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.3 1.6Z"/></svg>Pedir diagnóstico</a>
-</div></section>
+<section class="band">
+  <div class="wrap">
+    <h2 data-r>Você acompanha o conserto</h2>
+    <p data-r style="color:var(--soft)">Mandamos cada etapa pelo WhatsApp, até o aparelho voltar para a sua mão.</p>
+    <div class="track" id="track"><div class="fill"></div>
+      <div class="st"><i style="--d:.1s">1</i><div><h3>Recebido</h3><p>Aparelho registrado com foto.</p></div></div>
+      <div class="st"><i style="--d:.8s">2</i><div><h3>Diagnóstico</h3><p>Defeito encontrado e explicado.</p></div></div>
+      <div class="st"><i style="--d:1.5s">3</i><div><h3>Conserto</h3><p>Só depois do seu ok no orçamento.</p></div></div>
+      <div class="st"><i style="--d:2.2s">4</i><div><h3>Pronto</h3><p>Testado e com garantia.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="servicos" style="padding-top:0">
+  <div class="wrap">
+    <h2 data-r>Serviços</h2>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+<section class="band biz" id="empresas">
+  <div class="wrap">
+    <div data-r><p class="mono" style="color:var(--o)">// para empresas</p><h2>Suporte de TI para o seu escritório</h2><p>Computadores, impressoras e internet funcionando para a equipe não parar. Visitas avulsas ou contrato mensal.</p><a class="btn" href="#contato">Falar sobre contrato</a></div>
+    <ul data-r style="--d:.15s"><li>Manutenção preventiva mensal</li><li>Atendimento remoto no mesmo dia</li><li>Rede, Wi-Fi e impressoras</li><li>Backup automático dos arquivos</li><li>E-mail profissional configurado</li></ul>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap" style="max-width:820px">
+    <h2 data-r>Dúvidas</h2>
+    <details><summary>Quanto custa o diagnóstico?</summary><p>Informamos o valor no primeiro contato pelo WhatsApp.</p></details>
+    <details><summary>Vocês buscam o aparelho?</summary><p>Sim, na região, com horário combinado.</p></details>
+    <details><summary>Meus arquivos ficam seguros?</summary><p>Sim. Fazemos cópia antes de qualquer formatação, quando possível.</p></details>
+  </div>
+</section>
+<section class="band end" id="contato"><div class="wrap"><div data-r><h2>Mande foto do problema</h2><p>WhatsApp (11) 95555-0000 · Rua Exemplo, 400, Jabaquara</p></div><a class="btn k" href="#contato" data-r>Chamar no WhatsApp</a></div></section>
 <footer>© 2026 Byte Fix Informática · Site de exemplo, telefone e endereço fictícios.</footer>
 <script src="../config.js"></script>
 <script>
 {
-  const HH = window.HH;
-  if (location.hash === '#p') document.querySelector('.demo')?.remove();
-  document.querySelectorAll('.js-marca').forEach(e=>e.textContent=HH.marca);
-  const q = document.getElementById('quero');
-  q.href = HH.link('Olá! Vi o modelo Informática no portfólio da ' + HH.marca + ' e quero um site assim para o meu negócio.');
-  q.target = '_blank'; q.rel = 'noopener';
+  const ic={n:'<rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 19h20"/>',c:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',p:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/>',r:'<path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/>'};
+  const d=[['n','Notebook',['Não liga','Tela quebrada','Lento','Teclado','Superaquecendo','Formatação'],'1 a 3 dias'],['c','Celular',['Tela trincada','Bateria','Não carrega','Caiu na água','Câmera'],'no mesmo dia'],['p','PC',['Não dá vídeo','Upgrade de SSD','Vírus','Barulho','Montagem'],'1 a 2 dias'],['r','Rede',['Wi-Fi fraco','Sem internet','Cabeamento','Roteador novo'],'visita em 24 horas']];
+  const devs=document.getElementById('devs'),probs=document.getElementById('probs'),prazo=document.getElementById('prazo');
+  devs.innerHTML=d.map((x,i)=>`<button type="button" id="d${i}" aria-pressed="${i===0}"><svg viewBox="0 0 24 24" fill="none" stroke="#16181d" stroke-width="2">${ic[x[0]]}</svg>${x[1]}</button>`).join('');
+  const show=i=>{probs.innerHTML=d[i][2].map((p,j)=>`<span style="--d:${j*.05}s">${p}</span>`).join('');prazo.textContent=d[i][3];devs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));};
+  devs.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);
+  const s=[['Notebooks e PCs','Formatação, SSD, memória, limpeza e troca de tela.'],['Celulares','Tela, bateria e conector de carga.'],['Redes e Wi-Fi','Sinal forte em todo o ambiente.'],['Recuperação de dados','Arquivos de HD, SSD e pen drive.'],['Montagem de PC','Peças escolhidas para o seu uso.'],['Impressoras','Instalação, rede e manutenção.']];
+  document.getElementById('svc').innerHTML=s.map((x,i)=>`<div data-r style="--d:${i*.06}s"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+  const tr=document.getElementById('track');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){tr.classList.add('go');io.disconnect();}},{threshold:.4});io.observe(tr);}else tr.classList.add('go');
+  if(location.hash==='#p')tr.classList.add('go');
 }
 </script>
+<script src="demo.js"></script>
 </body>
 </html>
