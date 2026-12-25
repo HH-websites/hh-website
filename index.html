@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>H&amp;H Services vitrine</title>
 <meta name="claude:search" content="Vitrine de sites de um pequeno estúdio de criação de sites para pequenos negócios. O visitante vê prévias ao vivo de modelos prontos por segmento e de sites feitos para clientes, abre cada um e pede o seu pelo WhatsApp ou encomenda um sob medida. Visual escuro de tecnologia, preto e branco com verde menta, com notebook e celular mostrando os sites.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -35,10 +37,11 @@ p{margin:0 0 1em;max-width:62ch}
 nav{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
 .logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto}
-.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--mint);color:var(--ink);font-size:14px}
+.logo img{display:block;flex:none;width:40px;height:40px}
 .links{display:flex;gap:22px}
 .links a{text-decoration:none;color:var(--soft);font-weight:500;white-space:nowrap}
 .logo span{white-space:nowrap}
+@media(max-width:480px){nav .in{gap:10px}.logo{gap:8px;font-size:17px}.logo img{width:34px;height:34px}nav .menu{padding:0 10px}nav .btn.sm{padding:0 11px}}
 .menu{display:none;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #3f3f46;background:transparent;color:var(--w);font:600 15px Inter,sans-serif;cursor:pointer}
 .links a:hover{color:var(--w)}
 @media(max-width:1100px){.menu{display:inline-flex;align-items:center}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--k);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 14px}.links.open{display:flex}.links a{padding:12px 0;font-size:18px;border-bottom:1px solid var(--line)}nav .in{position:relative}}
@@ -151,7 +154,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 <body>
 <nav>
   <div class="in">
-    <a class="logo" href="#inicio"><b>H&amp;H</b><span class="js-marca">H&amp;H Services</span></a>
+    <a class="logo" href="#inicio"><img src="logo.svg" alt="" width="40" height="40"><span class="js-marca">H&amp;H Services</span></a>
     <div class="links" id="links">
       <a href="#vitrine">Vitrine</a><a href="studio.html">Studio</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#sobre">Quem somos</a><a href="#encomendar">Encomendar</a>
     </div>

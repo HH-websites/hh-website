@@ -4,6 +4,7 @@ Vitrine de sites da H&H Services: modelos prontos para o cliente escolher e proj
 
 - `index.html`: a vitrine (modelos, clientes, serviços, encomenda sob medida)
 - `modelos/`: um site de demonstração por segmento (elétrica, advocacia, contabilidade, informática, clínica, barbearia, imobiliária)
+- `logo.svg` e `apple-touch-icon.png`: logo do cabeçalho e ícones da aba e do celular
 - `config.js`: nome da marca e número do WhatsApp usados em todas as páginas
 
 Site estático, sem build. Para publicar, basta servir a pasta (GitHub Pages, Netlify, Vercel ou qualquer hospedagem).
