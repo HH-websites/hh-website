@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>H&amp;H Studio</title>
 <meta name="claude:search" content="Studio para montar um site a partir de um modelo pronto. O visitante escolhe o modelo, digita o nome do negócio, o título, a frase e o WhatsApp, escolhe a cor e vê o site mudar ao vivo no computador ou no celular, depois envia a montagem pelo WhatsApp. Visual escuro com verde menta.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -18,7 +20,7 @@ h1{font-size:22px}h2{font-size:17px;margin-bottom:10px}
 :focus-visible{outline:3px solid var(--mint2);outline-offset:2px}
 .top{display:flex;align-items:center;gap:14px;padding:12px max(3vw,16px);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
-.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--mint);color:var(--ink);font:700 13px "Space Grotesk",sans-serif}
+.logo img{display:block;flex:none;width:40px;height:40px}
 .logo small{display:block;color:var(--soft);font-size:13px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid #3f3f46;background:transparent;color:var(--w);cursor:pointer}
 .btn.go{background:var(--mint);border-color:var(--mint);color:var(--ink)}
@@ -60,7 +62,7 @@ textarea{min-height:76px;resize:vertical}
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="index.html#vitrine"><b>H&amp;H</b><span><h1>Studio</h1><small>Monte o seu site e veja na hora</small></span></a>
+  <a class="logo" href="index.html#vitrine"><img src="logo.svg" alt="" width="40" height="40"><span><h1>Studio</h1><small>Monte o seu site e veja na hora</small></span></a>
   <a class="btn" href="index.html#vitrine">Voltar à vitrine</a>
 </header>
 <main>
