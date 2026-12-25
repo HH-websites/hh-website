@@ -267,7 +267,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
     {tipo:'modelo', nome:'Contabilidade', seg:'Escritórios contábeis', entregas:['Site institucional'], desc:'Serviços para MEI e empresas, planos e pedido de orçamento.', link:'modelos/contabilidade.html'},
     {tipo:'modelo', nome:'Informática', seg:'Assistência técnica e suporte', entregas:['Landing page'], desc:'Conserto de notebooks e celulares, redes e suporte para empresas.', link:'modelos/informatica.html'},
     {tipo:'modelo', nome:'Clínica', seg:'Saúde e estética', entregas:['Landing page'], desc:'Tratamentos, primeira visita e agendamento de avaliação.', link:'modelos/clinica.html'},
-    {tipo:'modelo', nome:'Barbearia', seg:'Barbearias e salões', entregas:['Landing page'], desc:'Serviços, hora marcada e botão para o app de agendamento ou WhatsApp.', link:'modelos/barbearia.html'}
+    {tipo:'modelo', nome:'Barbearia', seg:'Barbearias e salões', entregas:['Landing page'], desc:'Serviços, hora marcada e botão para o app de agendamento ou WhatsApp.', link:'modelos/barbearia.html'},
+    {tipo:'modelo', nome:'Imobiliária', seg:'Imobiliárias e corretores', entregas:['Landing page'], desc:'Busca de imóveis para comprar ou alugar, planta, custo do mês e visita pelo WhatsApp.', link:'modelos/imobiliaria.html'}
   ];
   const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const quero = i => i.tipo==='cliente'
@@ -309,7 +310,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-bet
 
   // Animações
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const segs = ['escritórios de advocacia','contabilidades','eletricistas','assistências técnicas','clínicas','barbearias','reformas e obras'];
+  const segs = ['escritórios de advocacia','contabilidades','eletricistas','assistências técnicas','clínicas','barbearias','imobiliárias','reformas e obras'];
   document.getElementById('marq').innerHTML = [...segs,...segs].map(x=>`<span>${x}</span><b>/</b>`).join('');
   if (!calm) {
     const rot = document.getElementById('rot'); let k = 0;
