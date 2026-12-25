@@ -3,7 +3,7 @@
 Vitrine de sites da H&H Services: modelos prontos para o cliente escolher e projetos já entregues.
 
 - `index.html`: a vitrine (modelos, clientes, serviços, encomenda sob medida)
-- `modelos/`: um site de demonstração por segmento (elétrica, advocacia, contabilidade)
+- `modelos/`: um site de demonstração por segmento (elétrica, advocacia, contabilidade, informática, clínica, barbearia, imobiliária)
 - `config.js`: nome da marca e número do WhatsApp usados em todas as páginas
 
 Site estático, sem build. Para publicar, basta servir a pasta (GitHub Pages, Netlify, Vercel ou qualquer hospedagem).
@@ -21,6 +21,8 @@ As prévias da vitrine abrem cada página com `#p`, que esconde a faixa de demon
 ## Modelos
 
 Cada modelo tem visual próprio e usa `modelos/demo.js` para a faixa de demonstração e as animações de entrada (elementos com `data-r`).
+
+Em `imobiliaria.html`, os imóveis ficam na lista `im`: valores, cômodos da planta e o desenho da fachada (`des`). A rua, a busca, a lista e o formulário saem dela.
 
 ## Studio
 

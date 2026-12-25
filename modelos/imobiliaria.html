@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo Imobiliária</title>
+<meta name="claude:search" content="Modelo de site para imobiliária de bairro com empresa fictícia. Uma rua ilustrada ao anoitecer em que as casas e prédios acendem conforme a busca por comprar ou alugar, quartos e valor. Lista de imóveis com planta, custo total do mês, garantias de aluguel, área para proprietários e agendamento de visita pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cor:#0f6a73;--luz:#ffc55a;--ink:#14282d;--soft:#4f6469;--line:#d3dfe1;--bg:#fff;--tint:#edf4f4;
+  --noite:color-mix(in oklab,var(--cor) 48%,#071a26);--forte:color-mix(in oklab,var(--cor) 72%,#0a1c22)}
+/* Mantém o céu escuro e legível com qualquer cor escolhida no Studio */
+@supports(color:oklch(from red l c h)){:root{--noite:oklch(from var(--cor) .33 min(c,.06) h);--forte:oklch(from var(--cor) .42 min(c,.12) h)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:700;text-wrap:balance}
+h1,h2{font-stretch:115%;letter-spacing:-.02em}
+h1{font-size:clamp(34px,4.3vw,58px)}h2{font-size:clamp(28px,3.2vw,42px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:60ch}
+.band{padding:clamp(48px,6vw,92px) max(5vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;border:0;background:var(--cor);color:#fff;color:oklch(from var(--cor) clamp(0,(.68 - l)*1000,1) 0 0);font:700 16px/1.2 Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.luz{background:var(--luz);color:#14282d}
+.btn.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+:focus-visible{outline:3px solid var(--luz);outline-offset:3px}
+main :focus-visible{outline-color:var(--forte)}
+
+/* Rua */
+.rua{background:linear-gradient(var(--noite),color-mix(in oklab,var(--noite) 62%,#8fb4b4));color:#fff;overflow:hidden}
+header{display:flex;align-items:center;gap:26px;padding:16px max(5vw,16px)}
+.brand{font-size:23px;font-weight:800;font-stretch:115%;text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+header nav{display:flex;gap:24px;font-weight:500}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:860px){header nav{display:none}}
+.topo{position:relative;z-index:2;padding:clamp(22px,3.4vw,46px) max(5vw,16px) 0;pointer-events:none}
+.topo>*{pointer-events:auto;max-width:640px}
+.topo p{font-size:18px;color:#e3eeee;max-width:52ch}
+.busca{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:22px}
+.busca label,.busca fieldset{display:grid;gap:5px;font-size:15px;font-weight:600;border:0;padding:0;margin:0}
+.busca legend{padding:0;margin-bottom:5px}
+.seg{display:flex;background:#fff;border-radius:8px;padding:4px}
+.seg button{min-height:44px;padding:0 16px;border:0;border-radius:5px;background:transparent;color:#14282d;font:600 16px Archivo,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#14282d;color:#fff}
+select{font:600 16px Archivo,system-ui,sans-serif;min-height:52px;padding:0 12px;border-radius:8px;border:0;background:#fff;color:#14282d}
+.achou{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:20px;min-height:48px}
+.achou b{font-size:18px;font-weight:600}
+.ruaw{overflow-x:auto;scrollbar-width:none;margin-top:22px}
+.ruaw::-webkit-scrollbar{display:none}
+.casas{--u:max(.8px,100vw/1480);display:flex;align-items:flex-end;justify-content:center;gap:calc(5*var(--u));min-width:max-content;padding:0 16px;position:relative}
+.casas::after{content:"";position:absolute;left:0;right:0;bottom:0;height:74px;background:#1a2529;border-top:7px solid #93a3a4}
+.casa{position:relative;z-index:1;border:0;padding:0;background:none;color:#fff;font:inherit;cursor:pointer;display:block;text-align:center}
+.casa svg,.foto svg{display:block;width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
+.casa .cap{display:block;height:74px;padding-top:16px;font-size:14px;line-height:1.3;color:#9fb0b2;transition:color .4s}
+.casa .cap b{display:block;font-size:16px;font-stretch:88%}
+.casa.on .cap{color:#fff}.casa.on .cap b{color:var(--luz)}
+.casa svg{transition:filter .5s}
+.casa:not(.on) svg{filter:brightness(.5) saturate(.6)}
+.casa:hover svg{filter:brightness(1.08)}
+.casa:focus-visible{outline-offset:-3px}
+.jan{fill:#29434b;transition:fill .5s;transition-delay:var(--d,0s)}
+.on .jan{fill:var(--luz)}
+.apg{fill:#29434b}
+@media(min-width:1000px){.ruaw{margin-top:-128px}}
+@media(max-width:380px){header{gap:12px}header .btn{padding:0 14px;font-size:15px;white-space:nowrap}.brand{font-size:19px;line-height:1.2}}
+/* No celular os prédios vêm primeiro, para o céu não ficar vazio */
+@media(max-width:700px){.casas{--u:.68px}.casa{order:2}.casa[data-id=predinho],.casa[data-id=estudio]{order:0}.casa[data-id=torre]{order:1}}
+
+/* Imóveis */
+.lista{border-top:2px solid var(--ink);margin-top:28px}
+.im{border-bottom:1px solid var(--line)}
+.im>button{width:100%;display:grid;grid-template-columns:190px minmax(0,1fr) auto 28px;gap:28px;align-items:center;padding:18px 0;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.foto{--u:.52px;height:140px;border-radius:6px;background:linear-gradient(var(--noite),color-mix(in oklab,var(--noite) 55%,#8fb4b4));display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-bottom:6px solid #93a3a4}
+.foto.alto{align-items:flex-start;padding-top:12px}
+.im h3{margin:0 0 4px;font-size:22px}
+.im .onde{color:var(--soft);display:block}
+.im .tem{display:block;margin-top:8px;font-weight:500}
+.valor{text-align:right;font-variant-numeric:tabular-nums}
+.valor b{display:block;font-size:25px;line-height:1.2;font-stretch:88%}
+.valor span{color:var(--soft);font-size:15px}
+.mais{width:16px;height:16px;border-right:3px solid var(--forte);border-bottom:3px solid var(--forte);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
+[aria-expanded=true] .mais{transform:rotate(225deg) translate(-3px,-3px)}
+.im>button:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.det{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;padding:10px 0 36px}
+.det[hidden]{display:none}
+.planta{background:var(--tint);border-radius:6px;padding:20px;margin:0}
+.planta svg{display:block;width:100%;height:auto;max-height:330px}
+.planta figcaption{font-size:14px;color:var(--soft);margin-top:12px}
+.conta{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:20px}
+.conta td{padding:9px 0;border-bottom:1px solid var(--line)}
+.conta td:last-child{text-align:right;font-weight:600}
+.conta tr:last-child td{border-bottom:0;font-size:20px;font-weight:700;padding-top:14px}
+.vazio{padding:34px 0}
+.vazio p{color:var(--soft)}
+@media(max-width:860px){
+  .im>button{grid-template-columns:104px minmax(0,1fr);gap:4px 16px;align-items:start}
+  .foto{--u:.36px;height:112px;grid-row:1/3}
+  .valor{text-align:left;grid-column:2}.valor b{font-size:21px}.im h3{font-size:19px}.im .tem{margin-top:4px;font-size:15px}.mais{display:none}
+  .det{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+
+/* Garantias */
+.gar{background:var(--tint)}
+.gar dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:30px 0 24px}
+.gar dt{font-weight:700;font-size:20px;margin-bottom:6px}
+.gar dd{margin:0;color:var(--soft)}
+.gar p:last-child{margin:0;font-weight:500}
+@media(max-width:760px){.gar dl{grid-template-columns:minmax(0,1fr);gap:22px}}
+
+/* Proprietário */
+.dono{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:start}
+.dono ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.dono li{counter-increment:n;display:grid;grid-template-columns:52px minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--line)}
+.dono li:first-child{padding-top:0}.dono li:last-child{border:0}
+.dono li::before{content:counter(n);font-size:32px;line-height:1;font-weight:800;font-stretch:115%;color:var(--forte)}
+.dono li p{margin:0;color:var(--soft)}.dono h3{margin-bottom:4px}
+
+/* Visita */
+.visita{background:var(--noite);color:#fff}
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:start}
+.visita :focus-visible{outline-color:var(--luz)}
+.visita address{font-style:normal;line-height:1.8;color:#e3eeee}
+.visita address b{color:#fff;font-size:22px}
+.form{background:#fff;color:var(--ink);border-radius:10px;padding:26px;display:grid;gap:18px}
+.form label,.form fieldset{display:grid;gap:7px;font-weight:600;border:0;padding:0;margin:0}
+.form legend{padding:0;margin-bottom:7px}
+.form select{box-shadow:inset 0 0 0 1.5px #87999d;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid #87999d;background:#fff;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:#14282d;border-color:#14282d;color:#fff}
+.msg{margin:0;padding:14px;background:var(--tint);border-radius:2px 12px 12px;font-size:15px;max-width:none}
+.aviso{margin:0;font-size:15px;color:var(--soft)}.aviso:empty{display:none}
+@media(max-width:820px){.dono,.visita .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:26px max(5vw,16px);color:var(--soft);font-size:14px}
+footer p{margin:0 auto;max-width:1160px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.jan,.casa svg,.casa .cap,.mais{transition:none}}
+</style>
+</head>
+<body data-cor="--cor" data-modelo="Imobiliária">
+<section class="rua" id="inicio">
+  <header><a class="brand" href="#inicio"><span data-s="marca">Porta Aberta</span></a><nav><a href="#imoveis">Imóveis</a><a href="#garantias">Garantias</a><a href="#proprietario">Anunciar imóvel</a></nav><a class="btn luz" href="#visita" style="min-height:44px">Agendar visita</a></header>
+  <div class="topo">
+    <h1 data-s="titulo">Tem uma luz acesa esperando você</h1>
+    <p data-s="sub">Casas, apartamentos e salões na zona sul de São Paulo. Diga o que procura e veja quais acendem na nossa rua.</p>
+    <div class="busca">
+      <fieldset><legend>Quero</legend><div class="seg" id="tipo"><button type="button" data-v="alugar" aria-pressed="true">Alugar</button><button type="button" data-v="comprar" aria-pressed="false">Comprar</button></div></fieldset>
+      <label for="quartos">Quartos<select id="quartos"><option value="0">Tanto faz</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option></select></label>
+      <label for="ate">Valor<select id="ate"></select></label>
+    </div>
+    <div class="achou"><b id="achou" role="status"></b><a class="btn luz" id="ver" href="#imoveis">Ver a lista</a></div>
+  </div>
+  <div class="ruaw" id="ruaw"><div class="casas" id="casas"></div></div>
+</section>
+
+<main>
+<section class="band" id="imoveis">
+  <div class="wrap">
+    <h2 id="tit">Imóveis para alugar</h2>
+    <p style="color:var(--soft)">Toque em um imóvel para ver a planta e a conta completa, com condomínio e IPTU.</p>
+    <div class="lista" id="lista"></div>
+  </div>
+</section>
+
+<section class="band gar" id="garantias">
+  <div class="wrap">
+    <h2>Dá para alugar sem fiador</h2>
+    <p>Todo contrato pede uma garantia, e você escolhe qual delas cabe melhor no seu momento.</p>
+    <dl>
+      <div><dt>Caução</dt><dd>Um depósito de até três aluguéis, devolvido com correção no fim do contrato se estiver tudo em dia.</dd></div>
+      <div><dt>Seguro-fiança</dt><dd>Uma seguradora garante o aluguel. Você paga o seguro e não precisa pedir favor a ninguém.</dd></div>
+      <div><dt>Fiador</dt><dd>Alguém de confiança assina com você. Conferimos a documentação dos dois.</dd></div>
+    </dl>
+    <p>A lei permite só uma garantia por contrato. Se pedirem duas, desconfie.</p>
+  </div>
+</section>
+
+<section class="band" id="proprietario">
+  <div class="wrap dono">
+    <div>
+      <h2>Seu imóvel está vazio?</h2>
+      <p style="color:var(--soft)">Condomínio e IPTU continuam chegando enquanto ele espera. Nós cuidamos de tudo, do anúncio à entrega das chaves.</p>
+      <a class="btn" href="#visita" id="anunciar">Anunciar meu imóvel</a>
+    </div>
+    <ol>
+      <li><div><h3>Avaliação no local</h3><p>Visitamos, medimos e sugerimos um preço com base no que foi fechado na região.</p></div></li>
+      <li><div><h3>Fotos e anúncio</h3><p>Publicamos aqui e nos portais, com planta e todos os custos à vista.</p></div></li>
+      <li><div><h3>Visitas acompanhadas</h3><p>Um corretor vai junto em todas. Depois, contamos o que cada visitante achou.</p></div></li>
+      <li><div><h3>Contrato e vistoria</h3><p>Checamos a documentação e registramos o estado do imóvel com fotos.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band visita" id="visita">
+  <div class="wrap">
+    <div>
+      <h2>Venha ver de perto</h2>
+      <p>Escolha o imóvel e o melhor horário. Um corretor confirma com você pelo WhatsApp.</p>
+      <address><b data-s="fone">(11) 95555-0000</b><br>Rua Exemplo, 700, Jabaquara<br>Segunda a sexta, das 9h às 18h<br>Sábado, das 9h às 13h</address>
+    </div>
+    <form class="form" id="f">
+      <label for="qual">Assunto<select id="qual"></select></label>
+      <fieldset><legend>Melhor horário</legend><div class="chips" id="hora"><button type="button" aria-pressed="true" data-t="de manhã">Manhã</button><button type="button" aria-pressed="false" data-t="à tarde">Tarde</button><button type="button" aria-pressed="false" data-t="no sábado">Sábado</button></div></fieldset>
+      <p class="msg" id="msg"></p>
+      <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><p>© 2026 <span data-s="marca">Porta Aberta</span>. CRECI 00000-J. Site de exemplo, com imóveis, valores, telefone e endereço fictícios.</p></footer>
+<script src="../config.js"></script>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  // ---- Desenho das fachadas ----
+  const r=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+  let nj=0;
+  // Janela com caixilho e peitoril. ap = fica sempre apagada
+  const jan=(x,y,w,h,ap)=>`${r(x-3,y-3,w+6,h+6,'#f3efe4')}<rect class="${ap?'apg':'jan'}" style="--d:${(nj++*7%9)*.09}s" x="${x}" y="${y}" width="${w}" height="${h}"/><path d="M${x+w/2} ${y}v${h}" stroke="#f3efe4" stroke-width="2.5"/>${r(x-6,y+h+3,w+12,4,'#cfc8b6')}`;
+  const porta=(x,y,w,h,f)=>r(x-3,y-3,w+6,h+3,'#f3efe4')+r(x,y,w,h,f)+`<rect class="jan" x="${x+w/2-6}" y="${y+8}" width="12" height="16"/><circle cx="${x+w-6}" cy="${y+h/2+4}" r="2" fill="#f3efe4"/>`;
+  const telhas=(x,y,w,h,f)=>`<path d="M${x} ${y+h}L${x+14} ${y}H${x+w-14}L${x+w} ${y+h}Z" fill="${f}"/><path d="${Array.from({length:Math.floor((w-30)/12)},(_,i)=>`M${x+20+i*12} ${y+2}V${y+h-2}`).join('')}" stroke="#00000030" stroke-width="2"/>`+r(x,y+h,w,5,'#6e3527');
+  const grade=(x,y,w,h,f)=>`<path d="${Array.from({length:Math.floor(w/8)+1},(_,i)=>`M${x+i*8} ${y}v${h}`).join('')}M${x} ${y+5}h${w}M${x} ${y+h-6}h${w}" stroke="${f}" stroke-width="2.5" fill="none"/>`;
+  const vaso=(x,y)=>`<path d="M${x-9} ${y-13}h18l-3 13h-12z" fill="#a8573f"/><path d="M${x} ${y-12}c-14-6-16-18-14-24 9 3 13 10 14 18 0-12 4-22 11-27 6 10 1 25-11 33Z" fill="#4f8a62"/>`;
+  const fach={
+    terrea:()=>r(8,64,184,86,'#e0a95a')+r(8,136,184,14,'#a8743a')+telhas(0,34,200,30,'#a8573f')+jan(28,88,40,34)+porta(86,86,30,64,'#33575a')+jan(136,88,36,34)+vaso(70,150)+vaso(128,150),
+    vila:()=>`<path d="M6 60L80 12l74 48z" fill="#a8573f"/><path d="M0 62L80 10l80 52" fill="none" stroke="#6e3527" stroke-width="7"/>`+r(12,60,136,100,'#d98f86')+r(12,148,136,12,'#9d5a53')+`<circle cx="80" cy="42" r="10" fill="#f3efe4"/><circle cx="80" cy="42" r="7" class="jan"/>`+jan(28,86,36,40)+porta(96,92,32,68,'#7a3b34')+vaso(80,160),
+    loja:()=>r(4,34,182,136,'#c9d3cf')+r(0,26,190,12,'#8b9a97')+jan(24,52,34,24,1)+jan(78,52,34,24)+jan(132,52,34,24,1)+`<rect class="jan" x="18" y="112" width="98" height="50"/><path d="M67 112v50" stroke="#f3efe4" stroke-width="3"/>`+r(18,162,98,8,'#8b9a97')+porta(134,112,34,58,'#33575a')+Array.from({length:12},(_,i)=>`<path d="M${11+i*14} 90h14l${2} 18a8 6 0 0 1-16 0z" fill="${i%2?'#f3efe4':'#b8503f'}"/>`).join(''),
+    sobrado:()=>r(8,44,164,176,'#8db3a0')+telhas(0,18,180,28,'#a8573f')+jan(28,68,40,40)+jan(108,68,42,40)+r(16,122,148,8,'#f3efe4')+grade(18,100,144,22,'#f3efe4')+jan(24,152,44,36)+porta(84,150,30,70,'#8a4a2d')+r(126,160,42,60,'#5f7f70')+`<path d="M126 172h42M126 184h42M126 196h42M126 208h42" stroke="#00000030" stroke-width="2"/>`+vaso(75,220),
+    geminado:()=>r(6,56,168,170,'#efe0bf')+`<path d="M0 60L46 22l44 38zM90 60l44-38 46 38z" fill="#8d4634"/>`+r(88,56,4,170,'#c9b78f')+[0,86].map((o,i)=>jan(24+o,78,42,36,i)+jan(20+o,150,28,32,i)+(i?r(58+o,146,26,80,'#6a5a3c'):porta(58,148,24,78,'#2f6f73'))).join('')+r(6,130,168,6,'#c9b78f')+vaso(48,226),
+    predinho:()=>r(8,24,164,246,'#b8694f')+r(2,14,176,12,'#8a4836')+[0,1,2,3].map(a=>[0,1,2].map(c=>jan(24+c*50,42+a*50,30,28,(a*3+c)%5===3)).join('')).join('')+r(8,234,164,36,'#8a4836')+r(70,226,40,44,'#f3efe4')+`<rect class="jan" x="75" y="232" width="30" height="38"/><path d="M90 232v38" stroke="#f3efe4" stroke-width="2.5"/>`+vaso(52,270)+vaso(128,270),
+    estudio:()=>r(6,20,118,330,'#d5dadb')+r(6,20,30,330,'#6f8d97')+r(0,12,130,10,'#51707a')+Array.from({length:7},(_,a)=>jan(50,36+a*40,26,22,a%3===1)+jan(90,36+a*40,22,22,a%4===2)).join('')+r(36,314,88,36,'#51707a')+`<rect class="jan" x="54" y="320" width="50" height="30"/><path d="M79 320v30" stroke="#d5dadb" stroke-width="3"/>`,
+    torre:()=>r(52,16,86,40,'#c9b9a0')+jan(66,28,56,20)+r(10,54,170,366,'#ece4d3')+r(4,46,182,10,'#b7a98e')+Array.from({length:8},(_,a)=>{const y=70+a*40;return jan(26,y,28,20,a%3===2)+`<rect x="72" y="${y-6}" width="46" height="30" class="${a%4===1?'apg':'jan'}"/>`+r(66,y+12,58,14,'#5f8f94')+r(66,y+10,58,3,'#f8f4ea')+jan(136,y,28,20,a%3===0)}).join('')+r(10,388,170,32,'#b7a98e')+r(72,382,46,38,'#f3efe4')+`<rect class="jan" x="77" y="388" width="36" height="32"/><path d="M95 388v32" stroke="#f3efe4" stroke-width="3"/>`+vaso(50,420)+vaso(140,420)
+  };
+  const tam={terrea:[200,150],vila:[160,160],loja:[190,170],sobrado:[180,220],geminado:[180,226],predinho:[180,270],estudio:[130,350],torre:[190,420]};
+  const casa=d=>{const[w,h]=tam[d];return`<svg viewBox="0 0 ${w} ${h}" style="--w:${w};--h:${h}" aria-hidden="true">${fach[d]()}</svg>`};
+
+  // ---- Imóveis: troque aqui. des = desenho; planta = andares com [cômodo,x,y,largura,altura] ----
+  const im=[
+    {id:'terrea',des:'terrea',nome:'Casa térrea',onde:'Vila Guarani, a 8 minutos do metrô a pé',neg:'alugar',valor:1850,cond:0,iptu:80,q:2,b:1,v:1,m:75,
+      planta:[['',[['Sala',0,0,110,80],['Cozinha',110,0,80,80],['Quarto',0,80,80,80],['Banho',80,80,40,80],['Quarto',120,80,70,80]]]]},
+    {id:'vila',des:'vila',nome:'Casa de vila',onde:'Vila Mariana, rua sem saída',neg:'comprar',valor:435000,cond:0,iptu:95,q:2,b:1,v:0,m:68,
+      planta:[['',[['Sala',0,0,100,90],['Quarto',100,0,90,90],['Cozinha',0,90,70,70],['Banho',70,90,40,70],['Quarto',110,90,80,70]]]]},
+    {id:'salao',des:'loja',nome:'Salão comercial',onde:'Cidade Ademar, avenida com ponto de ônibus',neg:'alugar',valor:3200,cond:0,iptu:210,q:0,b:2,v:2,m:110,
+      planta:[['',[['Salão',0,0,130,160],['Banho',130,0,60,45],['Banho',130,45,60,45],['Copa',130,90,60,70]]]]},
+    {id:'sobrado',des:'sobrado',nome:'Sobrado com garagem',onde:'Jabaquara, perto do parque',neg:'comprar',valor:620000,cond:0,iptu:140,q:3,b:3,v:1,m:140,
+      planta:[['Térreo',[['Garagem',0,0,60,80],['Sala',60,0,80,80],['Lavabo',0,80,40,80],['Cozinha',40,80,100,80]]],['Superior',[['Quarto',0,0,70,80],['Quarto',70,0,70,80],['Banho',0,80,35,80],['Suíte',35,80,65,80],['Banho',100,80,40,80]]]]},
+    {id:'geminado',des:'geminado',nome:'Sobrado geminado',onde:'Americanópolis, ao lado da escola',neg:'alugar',valor:2900,cond:0,iptu:110,q:3,b:2,v:1,m:115,
+      planta:[['Térreo',[['Sala',0,0,90,90],['Vaga',90,0,50,90],['Banho',0,90,45,70],['Cozinha',45,90,95,70]]],['Superior',[['Quarto',0,0,75,80],['Quarto',75,0,65,80],['Banho',0,80,45,80],['Quarto',45,80,95,80]]]]},
+    {id:'predinho',des:'predinho',nome:'Apartamento no 3º andar',onde:'Saúde, prédio com 12 unidades',neg:'alugar',valor:2100,cond:520,iptu:90,q:2,b:1,v:1,m:58,
+      planta:[['',[['Sala',0,0,100,95],['Quarto',100,0,90,80],['Cozinha',0,95,60,65],['Banho',60,95,40,65],['Quarto',100,80,90,80]]]]},
+    {id:'estudio',des:'estudio',nome:'Apartamento compacto',onde:'Conceição, ao lado do metrô',neg:'alugar',valor:1650,cond:380,iptu:60,q:1,b:1,v:0,m:32,
+      planta:[['',[['Sala e cozinha',0,0,110,110],['Quarto',110,0,80,110],['Banho',110,110,80,50],['Varanda',0,110,110,50]]]]},
+    {id:'torre',des:'torre',nome:'Apartamento com varanda',onde:'Vila Santa Catarina, 6º andar',neg:'comprar',valor:790000,cond:980,iptu:230,q:3,b:2,v:2,m:96,
+      planta:[['',[['Varanda',0,0,100,32],['Sala',0,32,100,68],['Suíte',100,0,60,80],['Banho',160,0,30,80],['Cozinha',0,100,70,60],['Banho',70,100,30,60],['Quarto',100,80,45,80],['Quarto',145,80,45,80]]]]}
+  ];
+  const rs=n=>'R$ '+n.toLocaleString('pt-BR');
+  const pl=(n,s)=>`${n} ${s}${n>1?'s':''}`;
+  const tem=i=>[i.q&&pl(i.q,'quarto'),pl(i.b,'banheiro'),i.v?pl(i.v,'vaga'):'sem vaga',i.m+'\u00a0m²'].filter(Boolean).join(', ');
+  const total=i=>i.valor+i.cond+i.iptu;
+  const planta=i=>{
+    let x0=4;const g=i.planta.map(([n,cs])=>{const larg=Math.max(...cs.map(c=>c[1]+c[3]));
+      const s=`<g transform="translate(${x0} ${n?22:4})">${n?`<text x="0" y="-8" font-size="10" font-weight="700" fill="#14282d">${n}</text>`:''}${cs.map(c=>`<rect x="${c[1]}" y="${c[2]}" width="${c[3]}" height="${c[4]}" fill="${/Banho|Lavabo/.test(c[0])?'#d3e4e6':/Varanda|Garagem|Vaga/.test(c[0])?'#e6e3d6':'#fff'}" stroke="#14282d" stroke-width="3"/><text x="${c[1]+c[3]/2}" y="${c[2]+c[4]/2+3}" text-anchor="middle" font-size="${c[3]<46?7.5:9.5}" font-weight="500" fill="#14282d">${c[0]}</text>`).join('')}</g>`;x0+=larg+20;return s;}).join('');
+    return`<svg viewBox="0 0 ${x0-12} ${i.planta[0][0]?186:168}" role="img" aria-label="Planta: ${i.planta.map(p=>p[1].map(c=>c[0]).join(', ')).join('. ')}">${g}</svg>`};
+  const conta=i=>{const l=i.neg==='alugar'
+      ?[['Aluguel',rs(i.valor)],['Condomínio',i.cond?rs(i.cond):'Não tem'],['IPTU por mês',rs(i.iptu)],['Total por mês',rs(total(i))]]
+      :[['Entrada de 20%',rs(i.valor*.2)],['Valor a financiar',rs(i.valor*.8)],['Condomínio',i.cond?rs(i.cond)+' por mês':'Não tem'],['IPTU',rs(i.iptu)+' por mês'],['Preço',rs(i.valor)]];
+    return`<table class="conta">${l.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table>`};
+
+  $('casas').innerHTML=im.map(i=>`<button type="button" class="casa" data-id="${i.id}" aria-label="${i.nome}, ${i.onde}, ${rs(i.valor)}">${casa(i.des)}<span class="cap"><b>${rs(i.valor)}</b>${i.neg==='alugar'?'por mês':'à venda'}</span></button>`).join('');
+
+  // ---- Busca ----
+  const faixas={alugar:[[0,'Qualquer valor'],[2000,'Até R$ 2.000'],[2500,'Até R$ 2.500'],[3000,'Até R$ 3.000']],comprar:[[0,'Qualquer valor'],[450000,'Até R$ 450 mil'],[650000,'Até R$ 650 mil'],[800000,'Até R$ 800 mil']]};
+  let neg='alugar';
+  const opcoes=()=>{$('ate').innerHTML=faixas[neg].map(f=>`<option value="${f[0]}">${f[1]}</option>`).join('')};
+  const limpar=n=>{neg=n;$('quartos').value='0';opcoes();$('tipo').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===neg));busca()};
+  const abrir=(id,on)=>{const b=document.querySelector(`#im-${id}>button`);if(!b)return;b.setAttribute('aria-expanded',on);$('det-'+id).hidden=!on};
+  const visita=id=>{$('qual').value=id;upd();$('visita').scrollIntoView();$('qual').focus({preventScroll:true})};
+  const busca=()=>{
+    const q=+$('quartos').value,a=+$('ate').value,ok=im.filter(i=>i.neg===neg&&i.q>=q&&(!a||i.valor<=a));
+    document.querySelectorAll('.casa').forEach(c=>c.classList.toggle('on',ok.some(i=>i.id===c.dataset.id)));
+    $('achou').textContent=ok.length?(ok.length>1?`${ok.length} imóveis acesos para você`:'1 imóvel aceso para você'):'Nenhum aceso com essa busca';
+    $('ver').hidden=!ok.length;$('ver').style.display=ok.length?'':'none';
+    $('tit').textContent=neg==='alugar'?'Imóveis para alugar':'Imóveis à venda';
+    $('lista').innerHTML=ok.map(i=>`<article class="im" id="im-${i.id}"><button type="button" aria-expanded="false" aria-controls="det-${i.id}"><span class="foto on${tam[i.des][1]>240?' alto':''}">${casa(i.des)}</span><span><h3>${i.nome}</h3><span class="onde">${i.onde}</span><span class="tem">${tem(i)}</span></span><span class="valor"><b>${rs(i.valor)}</b><span>${i.neg==='alugar'?`${rs(total(i))} com tudo`:i.cond?`Condomínio ${rs(i.cond)}`:'Sem condomínio'}</span></span><span class="mais"></span></button><div class="det" id="det-${i.id}" hidden><figure class="planta">${planta(i)}<figcaption>Planta ilustrativa, fora de escala.</figcaption></figure><div>${conta(i)}<button type="button" class="btn" data-visita="${i.id}">Agendar visita</button></div></div></article>`).join('')
+      ||`<div class="vazio"><h3>Nenhum imóvel com essa combinação</h3><p>Tente um valor maior ou menos quartos.</p><button type="button" class="btn" id="limpa">Mostrar todos</button></div>`;
+    document.querySelectorAll('.im>button').forEach(b=>b.addEventListener('click',()=>abrir(b.parentNode.id.slice(3),b.getAttribute('aria-expanded')!=='true')));
+    document.querySelectorAll('[data-visita]').forEach(b=>b.addEventListener('click',()=>visita(b.dataset.visita)));
+    if($('limpa'))$('limpa').addEventListener('click',()=>limpar(neg));
+  };
+  $('tipo').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>limpar(b.dataset.v)));
+  $('quartos').addEventListener('change',busca);$('ate').addEventListener('change',busca);
+  document.querySelectorAll('.casa').forEach(c=>c.addEventListener('click',()=>{const i=im.find(x=>x.id===c.dataset.id);if(!c.classList.contains('on'))limpar(i.neg);abrir(i.id,true);$('im-'+i.id).scrollIntoView();$('im-'+i.id).firstElementChild.focus({preventScroll:true})}));
+
+  // ---- Visita ----
+  $('qual').innerHTML=im.map(i=>`<option value="${i.id}">${i.nome}, ${rs(i.valor)}</option>`).join('')+'<option value="anunciar">Quero anunciar meu imóvel</option>';
+  const upd=()=>{const i=im.find(x=>x.id===$('qual').value),h=$('hora').querySelector('[aria-pressed=true]').dataset.t;
+    $('msg').textContent=i?`Olá! Quero visitar este imóvel: ${i.nome}, ${i.onde}, ${rs(i.valor)}. Pode ser ${h}?`:`Olá! Quero anunciar meu imóvel com vocês. Podem fazer a avaliação ${h}?`;$('aviso').textContent=''};
+  $('hora').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('hora').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()}));
+  $('qual').addEventListener('change',upd);
+  $('anunciar').addEventListener('click',e=>{e.preventDefault();visita('anunciar')});
+  $('f').addEventListener('submit',e=>{e.preventDefault();$('aviso').textContent='Este é um modelo. No site pronto, a mensagem acima abre no WhatsApp da imobiliária.'});
+  opcoes();upd();
+  // As luzes acendem logo depois que a página abre
+  requestAnimationFrame(()=>requestAnimationFrame(busca));
+}
+</script>
+<script src="demo.js"></script>
+</body>
+</html>
